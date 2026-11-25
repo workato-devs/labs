@@ -5,10 +5,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quickstart — Workato Labs</title>
+    <title>Quickstart | Workato Labs</title>
     <meta
       name="description"
-      content="From one sentence of intent to a deployed, proven onboard_new_hire endpoint — the Workato Labs build loop, end to end."
+      content="From one sentence of intent to a deployed, proven onboard_new_hire endpoint: the Workato Labs build loop, end to end."
     />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -855,10 +855,10 @@
         </p>
         <!-- REVIEW(alex): "Workato's AI automation engineer" is the docs' own wording (docs.workato.com/en/airo.html). -->
         <div class="portability">
-          Examples use one agent for concreteness, but the toolkit is
-          <strong>open by design</strong> — no vendor-specific commands, nothing
+          These examples use one agent for concreteness, but the toolkit is
+          <strong>open by design</strong>: no vendor-specific commands, nothing
           tied to one agent. Use it with Claude, Cursor, Windsurf, Codex, or any
-          other. The toolkit is the constant; the agent is your choice.
+          other.
         </div>
         <!-- REVIEW(alex): Box left as is, per our chat. Step 3 shows the Claude Code command as the example and tells other agents to use the same URL + header in their own MCP config. -->
       </header>
@@ -894,7 +894,8 @@
               <span class="note-label">What you're building</span>
               <p>
                 An onboarding automation. Given a new hire's email, it finds
-                their <code>User</code> record in Salesforce, adds them to the
+                their <code>User</code> record in Salesforce, including their
+                title and department, adds them to the
                 <code>#team-welcome</code> Slack channel, and posts a message
                 welcoming them to the team. It's exposed as a live API endpoint
                 called <code>onboard_new_hire</code>, which your agent calls at
@@ -906,16 +907,23 @@
             </p>
             <ul>
               <li>
-                <strong>Slack</strong> — a workspace you can test in. Slack has a
-                <a href="https://slack.com/pricing">free plan</a>. Create a
+                <strong>Slack:</strong> a workspace you can test in. Slack has a
+                <a href="https://slack.com/pricing">free plan</a>, and creating
+                a workspace is easy! Once you have a workspace, create a public
                 channel called <code>#team-welcome</code>.
               </li>
               <li>
-                <strong>Salesforce</strong> — a free
+                <strong>Salesforce:</strong> a free
                 <a href="https://developer.salesforce.com/free-trials"
                   >Developer Edition</a
                 >
-                account, with a <code>User</code> record for your demo new hire.
+                account. Your own login is a <code>User</code> record, so you
+                can use it as the demo new hire. Once you've created your
+                account, give yourself a Title and Department (open your user in
+                <strong>Setup &gt; Users &gt; Users</strong>, click
+                <strong>Edit</strong>, and set them). That way the welcome
+                message has something personalized to say. Use the same email
+                you used for Slack.
               </li>
             </ul>
             <!--
@@ -924,19 +932,19 @@
               https://developer.salesforce.com/free-trials. I linked that page because developer.salesforce.com/signup,
               which its button links to, returned 404 to my fetcher. Please check the sign-up link works in a browser.
               The docs don't say whether a Developer Edition org expires, so the page doesn't say.
-              "A User record for your demo new hire" is carried over from the runbook's pre-test checklist. Check whether
-              the Developer Edition's own admin user is enough for the test (email lookup), or whether people need to add one.
+              Salesforce bullet text is from you: the reader's own login is the demo new hire, with Title + Department set
+              via Setup > Users > Users > Edit, and the same email as Slack (so the Slack lookup by email matches).
               I put the story here at the top of step 0. If you'd rather it be visible without expanding a step, it could go
               in the hero instead.
             -->
             <p>Then install <code>wk</code>:</p>
             <div class="code-wrap">
               <div class="code-block">
-                <span class="comment"># macOS / Linux — Homebrew</span><br />
+                <span class="comment"># macOS / Linux: Homebrew</span><br />
                 <span class="prompt">$ </span
                 ><span class="cmd">brew install</span>
                 <span class="string">workato-devs/tap/wk</span><br />
-                <span class="comment"># Windows — Scoop</span><br />
+                <span class="comment"># Windows: Scoop</span><br />
                 <span class="prompt">&gt; </span
                 ><span class="cmd">scoop bucket add</span> workato
                 <span class="string"
@@ -966,7 +974,7 @@
             <div class="note note--tip">
               <span class="note-label">No Workato workspace yet?</span>
               <p>
-                Start free —
+                Start free:
                 <a
                   href="https://app.trial.workato.com/users/sign_up_trial?utm_term=sign_in"
                   >sign up for a Workato trial</a
@@ -1022,17 +1030,20 @@
                 <strong>API clients → Create API client.</strong> Name it
                 <code>quickstart-client</code> and assign it
                 <code>quickstart-role</code>, the role you just created. Grant
-                access to <strong>All projects</strong> for now — your agent
-                creates a new project in step 4. You can skip
-                <strong>Allowed IPs</strong>.
+                access to <strong>All projects</strong> for now. Your agent will
+                create a new project in step 4. You can skip
+                <strong>Allowed IPs</strong>. Click
+                <strong>Create client</strong>.
               </li>
               <li>
                 <strong>Copy the token</strong> (it starts with
-                <code>wrk</code>). It's shown only once.
+                <code>wrkatrial</code>). It's shown only once.
                 <a
                   href="https://docs.workato.com/en/workato-api/api-clients.html"
                   >Workato docs →</a
                 >
+                In a moment, you'll drop the entire token (including the
+                <code>wrkatrial-</code> prefix) into the terminal to connect.
               </li>
             </ul>
             <!--
@@ -1044,7 +1055,10 @@
               - Navigation paths and "shown once": docs.workato.com/en/workato-api/api-clients.html
                 ("You will not be able to retrieve the API token again.")
               - "AIRO MCP Server" under the Tools tab: docs.workato.com/en/airo/mcp/connect.html
-              - "starts with wrk": wk README (the Workato docs don't mention a prefix)
+              - "starts with wrkatrial" / "wrkatrial-" prefix: from your trial token. The wk README only says "starts with wrk",
+                and the Workato docs don't mention a prefix. This is likely trial-specific; paid workspaces probably use a
+                different prefix. Untested.
+              - "Create client" button label: from your UI check.
               - Tab/section/permission labels: your screenshots 5, 29-30, 43, plus wk known-limitations.md,
                 which mirrors the Client Role editor. The Workato docs page doesn't list permission names.
               UNTESTED: Projects → Connections (it's from the wk map, not confirmed by an error). Jobs is optional.
@@ -1053,7 +1067,7 @@
               (The AIRO token itself isn't limited by project access; see the warning below.)
             -->
             <div class="note note--warn">
-              <span class="note-label">This token can do a lot — keep it private</span>
+              <span class="note-label">This token can do a lot. Keep it private</span>
               <p>
                 With <strong>AIRO MCP Server</strong> on the role, the token
                 acts as the workspace owner and reaches every project in the
@@ -1147,14 +1161,28 @@
           </summary>
           <div class="step-body">
             <p>
-              AIRO is an MCP server, so you add it to your agent like any other.
-              In Claude Code:
+              In step 2 you connected the <code>wk</code> CLI on your computer to
+              your Workato account. AIRO is a separate piece: an MCP server with
+              a set of Workato-specific tools for building just about anything
+              in Workato. Your agent uses both. It uses AIRO's tools to build
+              your Salesforce&nbsp;+&nbsp;Slack automation, and the
+              <code>wk</code> CLI for things AIRO can't do, like creating a
+              project.
+            </p>
+            <p>
+              Since AIRO is an MCP server, you add it to your agent like any
+              other. First, save your token in an environment variable in your
+              terminal:
             </p>
             <div class="code-wrap">
               <div class="code-block">
                 <span class="prompt">$ </span><span class="cmd">export</span>
-                <span class="string">WORKATO_API_TOKEN="&lt;your-token&gt;"</span
-                ><br />
+                <span class="string">WORKATO_API_TOKEN="&lt;your-token&gt;"</span>
+              </div>
+            </div>
+            <p>Then add AIRO to Claude Code:</p>
+            <div class="code-wrap">
+              <div class="code-block">
                 <span class="prompt">$ </span
                 ><span class="cmd">claude mcp add</span>
                 <span class="flag">--transport</span> http
@@ -1174,7 +1202,7 @@
             <p>
               Using another agent? Add an MCP server in its config with the same
               URL and an <code>Authorization: Bearer &lt;your-token&gt;</code>
-              header —
+              header.
               <a href="https://docs.workato.com/en/airo/mcp/connect.html"
                 >Workato's setup guides</a
               >
@@ -1197,20 +1225,11 @@
               or to add it to their shell profile?
               UNTESTED: `wk mcp connect airo --client claude-code --auth token` (plan Q5). Left out of the page.
             -->
-            <div class="note note--warn">
-              <span class="note-label">Use the API token, not OAuth, on a trial</span>
-              <p>
-                Connecting with browser sign-in (OAuth) fails on a Developer
-                Sandbox with "does not support dynamic client registration".
-                The API-token setup above works.
-              </p>
-            </div>
-            <!-- REVIEW(alex): The error text is from your screenshot 4. Doc support: wk known-limitations.md says Developer Sandbox (trial) doesn't support OAuth for AIRO MCP. Workato's own AIRO docs say AIRO Connect supports OAuth and API tokens and don't mention a trial exception. -->
             <div class="note note--tip">
               <span class="note-label">Check the connection</span>
               <p>
-                Ask your agent: <em>"List my Workato projects."</em> On a brand
-                new trial it finds none, and that's a pass: it reached AIRO.
+                Ask your agent: <em>"List my Workato projects."</em> Since this
+                is a brand new trial, it won't find any. We expect that.
               </p>
             </div>
             <!-- REVIEW(alex): Verified by your screenshot 13 (0 projects on an empty workspace). Screenshots 10-11 (/mcp showing connected, 101 tools) could go here later. -->
@@ -1237,9 +1256,11 @@
               </div>
             </div>
             <p>
-              AIRO builds recipes inside a project you point it at, but it
-              can't create one, so your agent makes it with <code>wk</code>
-              first. Check that it ran against the profile from step 2
+              AIRO builds recipes inside of whatever project you point it at,
+              but it can't create a project, so your agent makes it with the
+              <code>wk</code> CLI first. Once that project exists, your agent
+              can use AIRO to build inside of it. Check that it ran against the
+              profile from step 2
               (<code>wk auth status</code>). That keeps the project in the right
               workspace.
             </p>
@@ -1275,8 +1296,8 @@
                   looks up</span
                 ><br />
                 <span class="cmd"
-                  >their User record in Salesforce, adds them to the
-                  #team-welcome Slack</span
+                  >their User record in Salesforce, finds their title and
+                  department, adds them to the #team-welcome Slack</span
                 ><br />
                 <span class="cmd"
                   >channel, and posts a welcome message introducing them to the
@@ -1310,7 +1331,7 @@
         </details>
 
         <div class="phase phase--agent">
-          Your agent builds — behind the scenes
+          Your agent builds behind the scenes
         </div>
         <div class="lane-agent">
           <!-- 6 — AIRO builds -->
@@ -1330,15 +1351,16 @@
               </p>
               <ul>
                 <li>
-                  <strong>Salesforce</strong> — find the new hire's
-                  <code>User</code> record by email.
+                  <strong>Salesforce:</strong> find the new hire's
+                  <code>User</code> record by email, with their title and
+                  department.
                 </li>
                 <li>
-                  <strong>Slack</strong> — add them to
+                  <strong>Slack:</strong> add them to
                   <code>#team-welcome</code> and post the welcome message.
                 </li>
                 <li>
-                  <strong>API-endpoint trigger</strong> — so the recipe can be
+                  <strong>API-endpoint trigger</strong>, so the recipe can be
                   called over HTTP in step 7.
                 </li>
               </ul>
@@ -1473,7 +1495,7 @@
                   >What's in <code>endpoint.json</code></span
                 >
                 <p>
-                  A four-field file the agent writes — <code>name</code>,
+                  A four-field file the agent writes: <code>name</code>,
                   <code>method</code> (<code>POST</code>),
                   <code>path</code> (e.g. <code>onboard</code>), and
                   <code>flow_id</code> (your recipe's ID).
@@ -1540,7 +1562,7 @@
           </summary>
           <div class="step-body">
             <p>
-              A successful response is the machine's word for it — now see it
+              A successful response is the machine's word for it. Now see it
               for yourself. Open Slack and go to <code>#team-welcome</code>:
               your demo new hire should be a member, with a welcome message
               introducing them to the team. That's the
@@ -1554,12 +1576,12 @@
         <div class="win">
           <span class="win-label">What success looks like</span>
           <p>
-            Your agent might take a different path each run — but a successful
+            Your agent might take a different path each run, but a successful
             one ends the same way: it calls
             <strong>onboard_new_hire</strong> over HTTP, gets a successful
             response back, and the demo new hire appears in
             <code>#team-welcome</code>. That's a real governed call against the
-            deployed endpoint — see it, and the Salesforce&nbsp;+&nbsp;Slack
+            deployed endpoint. See it, and the Salesforce&nbsp;+&nbsp;Slack
             orchestration you built is working.
           </p>
         </div>
@@ -1592,7 +1614,7 @@
           -->
           <div class="stuck-body">
             <p style="color: rgba(255, 255, 255, 0.72); margin-bottom: 16px">
-              The loop is forgiving — when the agent wanders, one line of
+              The loop is forgiving: when the agent wanders, one line of
               redirection puts it back. These are the snags worth a ready-made
               nudge:
             </p>
@@ -1620,7 +1642,7 @@
                 <em
                   >"Keep <code>sobject_name</code>, <code>limit</code>, and
                   <code>field_list</code> out of the action's
-                  <code>extended_input_schema</code> — list only the SObject's
+                  <code>extended_input_schema</code>. List only the SObject's
                   real fields."</em
                 >
                 Those are reserved config keys; in the schema they leak into the
@@ -1637,7 +1659,7 @@
                 <em
                   >"Use <code>invite_user_to_conversation</code> (not
                   <code>…_to_channel</code>), and resolve the channel to an ID
-                  via <code>conversations.list</code> — there's no
+                  via <code>conversations.list</code>. There's no
                   add-by-name."</em
                 >
               </p>
@@ -1651,7 +1673,7 @@
               <p>
                 Redirect:
                 <em
-                  >"Native Slack adhoc output isn't body-wrapped — reference
+                  >"Native Slack adhoc output isn't body-wrapped, so reference
                   <code>["channels"]</code>, not
                   <code>["body","channels"]</code>."</em
                 >
@@ -1670,8 +1692,7 @@
                 <em
                   >"Pass <code>--region</code> as a flag (e.g.
                   <code>--region trial</code>)"</em
-                >
-                — it can't be answered at a prompt, and a token from one region
+                >. It can't be answered at a prompt, and a token from one region
                 401s against another.
               </p>
             </div>
@@ -1707,7 +1728,7 @@
             <a href="./index.html">Workato Labs</a></span
           >
           <span class="footer-note"
-            >Experimental — community feedback welcome, no SLA.</span
+            >Experimental: community feedback welcome, no SLA.</span
           >
         </div>
       </div>
