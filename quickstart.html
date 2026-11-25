@@ -823,14 +823,28 @@
     <div class="teal-rule"></div>
 
     <!-- ────────── Hero ────────── -->
+    <!--
+      REVIEW(alex): Path 1 (AIRO MCP, agent-driven) text pass, Nov 25 2026.
+      Every note to you starts with "REVIEW(alex):", so `grep -n "REVIEW(alex)" quickstart.html` finds them all.
+      Sources checked for this pass:
+        - AIRO Connect overview + auth:  https://docs.workato.com/en/airo/mcp.html
+        - AIRO Connect setup + URLs:     https://docs.workato.com/en/airo/mcp/connect.html
+        - Claude Code setup:             https://docs.workato.com/en/airo/mcp/connect/claude-code.html
+        - API clients + roles:           https://docs.workato.com/en/workato-api/api-clients.html
+        - wk README (install, auth):     https://github.com/workato-devs/wk/blob/main/README.md
+        - wk role/permission map:        https://github.com/workato-devs/wk/blob/main/docs/known-limitations.md
+        - wk command list:               https://github.com/workato-devs/wk/blob/main/docs/command-reference.md
+    -->
     <div class="container">
       <header class="qs-hero">
         <span class="kicker">Quickstart</span>
         <h1>One prompt in.<br />One <em>proven automation</em> out.</h1>
         <p class="lead">
-          You set up, hand off one sentence, and your agent runs the build loop
-          — compose, lint, deploy, and call the live
-          <code>onboard_new_hire</code> endpoint to prove it works.
+          You set up access and hand off one sentence. Your agent has
+          <strong>AIRO</strong>, Workato's AI automation engineer, build the
+          recipe, then uses the <code>wk</code> CLI to start it, expose it as
+          the live <code>onboard_new_hire</code> endpoint, and call it to prove
+          it works.
           <strong
             >You watch as much as you want and step in at the
             checkpoints.</strong
@@ -839,12 +853,14 @@
           Salesforce&nbsp;+&nbsp;Slack orchestration into one agent-callable
           tool is what only Workato makes possible.
         </p>
+        <!-- REVIEW(alex): "Workato's AI automation engineer" is the docs' own wording (docs.workato.com/en/airo.html). -->
         <div class="portability">
           Examples use one agent for concreteness, but the toolkit is
           <strong>open by design</strong> — no vendor-specific commands, nothing
           tied to one agent. Use it with Claude, Cursor, Windsurf, Codex, or any
           other. The toolkit is the constant; the agent is your choice.
         </div>
+        <!-- REVIEW(alex): Box left as is, per our chat. Step 3 shows the Claude Code command as the example and tells other agents to use the same URL + header in their own MCP config. -->
       </header>
     </div>
 
@@ -864,48 +880,49 @@
 
         <div class="phase">You set up</div>
 
-        <!-- 0 — Install + verify -->
+        <!-- 0 — Prerequisites + install -->
         <details class="step step--you">
           <summary>
             <span class="step-dot"></span><span class="step-n">0</span>
-            <span class="step-title">Install &amp; verify</span>
+            <span class="step-title">Prerequisites &amp; install</span>
             <span class="step-role">you</span>
-            <code class="step-cmd">brew / scoop install · wk version</code>
+            <code class="step-cmd">brew / scoop install wk · wk version</code>
             <span class="step-chev">▸</span>
           </summary>
           <div class="step-body">
             <div class="code-wrap">
               <div class="code-block">
-                <span class="comment"># macOS — Homebrew</span><br />
+                <span class="comment"># macOS / Linux — Homebrew</span><br />
                 <span class="prompt">$ </span
                 ><span class="cmd">brew install</span>
-                <span class="string"
-                  >workato-devs/tap/wk workato-devs/tap/recipe-lint</span
-                ><br />
+                <span class="string">workato-devs/tap/wk</span><br />
                 <span class="comment"># Windows — Scoop</span><br />
                 <span class="prompt">&gt; </span
-                ><span class="cmd">scoop bucket add</span> workato-devs
+                ><span class="cmd">scoop bucket add</span> workato
                 <span class="string"
                   >https://github.com/workato-devs/scoop-bucket</span
                 ><br />
                 <span class="prompt">&gt; </span
-                ><span class="cmd">scoop install</span> wk recipe-lint<br />
+                ><span class="cmd">scoop install</span>
+                <span class="string">workato/wk</span><br />
                 <br />
                 <span class="comment"># then, on either OS:</span><br />
-                <span class="prompt">$ </span
-                ><span class="cmd">wk plugins install</span> recipe-lint
-                <span class="comment"># register lint as a wk command</span
-                ><br />
-                <span class="prompt">$ </span><span class="cmd">code</span>
-                <span class="flag">--install-extension</span>
-                <span class="string">WorkatoLabs.recipe-visualizer</span>
-                <span class="comment"># or cursor / windsurf</span><br />
-                <span class="prompt">$ </span
-                ><span class="cmd">wk</span> version
-                <span class="cmd">&amp;&amp; wk plugins list</span>
-                <span class="comment"># verify — should list recipe-lint</span>
+                <span class="prompt">$ </span><span class="cmd">wk version</span>
+                <span class="comment"
+                  ># needs 1.1.0 or later (brew upgrade wk / scoop update
+                  wk)</span
+                >
               </div>
             </div>
+            <!--
+              REVIEW(alex): Install + upgrade commands are from the wk README. The Scoop bucket name changed
+              from "workato-devs" (old page) to "workato", and the install is now "workato/wk".
+              wk v1.1.0 was released Oct 17 2026 (GitHub releases).
+              Open: Path 1 may not actually need 1.1.0. It's only required for `wk mcp connect`, which
+              step 3 doesn't use (still untested). I kept the 1.1.0 requirement per the plan.
+              Removed from Path 1 (moves to Path 2): recipe-lint, `wk plugins install`, the visualizer
+              extension, the skills clone.
+            -->
             <div class="note note--tip">
               <span class="note-label">No Workato workspace yet?</span>
               <p>
@@ -915,9 +932,22 @@
                   >sign up for a Workato trial</a
                 >
                 (a Developer Sandbox you authenticate to with
-                <code>--region trial</code> in step 1).
+                <code>--region trial</code> in step 2).
               </p>
             </div>
+            <div class="note note--warn">
+              <span class="note-label">AIRO is a time-limited trial</span>
+              <p>
+                On a trial workspace, AIRO runs as a free trial. A banner on
+                your Projects page shows how many days you have left, so run
+                this quickstart while it's active.
+              </p>
+            </div>
+            <!--
+              REVIEW(alex): The 30-day length (ending Dec 24 2026 on your account) comes from your banner
+              (screenshot 2). None of the AIRO docs pages I read give a trial length, so I left the number
+              out of the page. Do you want it in? If so, is there a source we can cite?
+            -->
             <p>
               You'll also need a Slack account you can test in and a Salesforce
               demo account. Make a channel called <code>#team-welcome</code> in
@@ -926,11 +956,79 @@
           </div>
         </details>
 
-        <!-- 1 — Auth -->
+        <!-- 1 — API client + token -->
         <details class="step step--you">
           <summary>
             <span class="step-dot"></span><span class="step-n">1</span>
-            <span class="step-title">Authenticate</span>
+            <span class="step-title">Create an API client &amp; token</span>
+            <span class="step-role">you</span>
+            <code class="step-cmd">Workspace admin → API clients</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <p>
+              Your agent and <code>wk</code> both act through one API client
+              token. In Workato, go to <strong>Workspace admin</strong>:
+            </p>
+            <ul>
+              <li>
+                <strong>API clients → Client roles → Add client role.</strong>
+                Give the role these permissions:
+                <strong>Admin</strong> → Workspace details;
+                <strong>Projects</strong> → Recipes, Projects &amp; folders,
+                Connections, and Jobs (optional);
+                <strong>Tools</strong> → AIRO MCP Server, plus API platform →
+                Collections &amp; endpoints and Clients &amp; access profiles.
+              </li>
+              <li>
+                <strong>API clients → Create API client.</strong> Name it,
+                assign the role, and set project access to
+                <strong>All projects</strong> — your agent creates a new project
+                in step 4.
+              </li>
+              <li>
+                <strong>Copy the token</strong> (it starts with
+                <code>wrk</code>). It's shown only once.
+                <a
+                  href="https://docs.workato.com/en/workato-api/api-clients.html"
+                  >Workato docs →</a
+                >
+              </li>
+            </ul>
+            <!--
+              REVIEW(alex): Sources for this step:
+              - Navigation paths and "shown once": docs.workato.com/en/workato-api/api-clients.html
+                ("You will not be able to retrieve the API token again.")
+              - "AIRO MCP Server" under the Tools tab: docs.workato.com/en/airo/mcp/connect.html
+              - "starts with wrk": wk README (the Workato docs don't mention a prefix)
+              - Tab/section/permission labels: your screenshots 5, 29-30, 43, plus wk known-limitations.md,
+                which mirrors the Client Role editor. The Workato docs page doesn't list permission names.
+              UNTESTED: Projects → Connections (it's from the wk map, not confirmed by an error). Jobs is optional.
+              "All projects" is my inference: wk's calls are limited by the client's project access, and
+              the project doesn't exist yet when you create the client. Please confirm on the clean run.
+              (The AIRO token itself isn't limited by project access; see the warning below.)
+            -->
+            <div class="note note--warn">
+              <span class="note-label">This token can do a lot — keep it private</span>
+              <p>
+                With <strong>AIRO MCP Server</strong> on the role, the token
+                acts as the workspace owner and reaches every project in the
+                environment, whatever the role's other settings. Use a sandbox
+                workspace, and never paste the token into chat or commit it.
+                <a href="https://docs.workato.com/en/airo/mcp.html"
+                  >Workato docs →</a
+                >
+              </p>
+            </div>
+            <!-- REVIEW(alex): Docs wording: the API token acts as "The workspace owner", has "environment-wide access", and other role privileges and project access settings "don't limit that access" (docs.workato.com/en/airo/mcp.html; also stated in wk known-limitations.md). -->
+          </div>
+        </details>
+
+        <!-- 2 — Auth -->
+        <details class="step step--you">
+          <summary>
+            <span class="step-dot"></span><span class="step-n">2</span>
+            <span class="step-title">Authenticate <code>wk</code></span>
             <span class="step-role">you</span>
             <code class="step-cmd">wk auth login --region trial</code>
             <span class="step-chev">▸</span>
@@ -943,14 +1041,14 @@
                 <span class="flag">--region</span>
                 <span class="string">trial</span><br />
                 <span class="comment"># then, at the prompts:</span><br />
-                <span class="comment"># API token: paste your wrk_… token</span
+                <span class="comment"># API token: paste your wrk… token</span
                 ><br />
                 <span class="comment"
                   ># Environment: name it yourself (e.g. dev)</span
                 ><br />
                 <span class="comment"
-                  ># Profile name [..]: enter to accept the suggestion, or type
-                  your own</span
+                  ># Profile name [trial-&lt;workspace&gt;-&lt;env&gt;]: Enter to
+                  accept, or type your own</span
                 ><br />
                 <br />
                 <span class="prompt">$ </span
@@ -958,114 +1056,168 @@
                 <span class="comment"># verify connectivity</span>
               </div>
             </div>
-            <div class="note note--tip">
-              <span class="note-label">Where the token comes from</span>
-              <p>
-                In Workato: <strong>Workspace admin → API clients</strong>.
-                Create a <em>Client Role</em> with recipe / connection /
-                lifecycle permissions, create an <em>API Client</em> with that
-                role, and copy the token (starts with <code>wrk</code>, shown
-                only once).
-                <a
-                  href="https://docs.workato.com/en/platform-cli.html#authentication"
-                  >Workato docs →</a
-                >
-              </p>
-            </div>
+            <p>
+              The <strong>region</strong> is the Workato data center your
+              workspace lives in: <code>trial</code> for the free Developer
+              Sandbox, or <code>us</code>, <code>eu</code>, <code>jp</code>,
+              <code>au</code>, <code>sg</code>, <code>il</code>,
+              <code>cn</code> on a paid workspace. The
+              <strong>profile name</strong> is the label <code>wk</code> saves
+              these credentials under. The suggested default is fine.
+            </p>
+            <!--
+              REVIEW(alex): CONFLICT TO RESOLVE ON THE CLEAN RUN.
+              - The wk README documents flags only (`wk auth login --token <t> --environment <env> [--region <r>]`),
+                says region defaults to `us`, and gives the profile name format `<region>-<workspace-slug>-<environment>`.
+              - Your 1.1.0 test log shows a Region prompt ("Region [trial]") and a Profile name prompt.
+              - The old page warned that region can't be answered at a prompt (true on an older wk, per the old redirect #5).
+              I kept `--region trial` on the command because it works in every case above, and I dropped the old
+              "set the region on the command, not at a prompt" warning box. Questions for you:
+              (1) On 1.1.0, does bare `wk auth login` prompt for Region, and does it still 401?
+              (2) With `--region trial` passed, does the Region prompt still appear? If so, I'll add it to the comment list.
+              (3) Are the API token / Environment prompts still exact? They're carried over from the old page.
+              Region list is from the wk README. Note AIRO also has kr and uk data centers, which wk doesn't list.
+            -->
             <div class="note note--warn">
               <span class="note-label"
-                >Set the region on the command, not at a prompt</span
+                >Login fails with 401 <code>missing_privilege</code>?</span
               >
               <p>
-                <code>wk auth login</code> bare fails before you can paste your
-                token — <code>--region</code> must be a flag. Use
-                <code>trial</code> for the free sandbox; on a paid workspace use
-                your data center (<code>us</code>, <code>eu</code>,
-                <code>jp</code>, <code>au</code>, <code>sg</code>,
-                <code>il</code>, <code>cn</code>).
+                Login reads your workspace details, so the client role needs
+                <strong>Admin → Workspace details</strong>. Add it in step 1,
+                then run <code>wk auth login</code> again.
               </p>
             </div>
+            <!-- REVIEW(alex): Verified by your test log (401 on /users/me until Workspace details was on). wk README also lists Admin → Workspace details as required; known-limitations.md maps it to GET /users/me. -->
           </div>
         </details>
 
-        <!-- 2 — Load skills -->
-        <details class="step step--you">
-          <summary>
-            <span class="step-dot"></span><span class="step-n">2</span>
-            <span class="step-title">Load the Workato Developer Skills</span>
-            <span class="step-role">you</span>
-            <code class="step-cmd">git clone …/recipe-skills.git</code>
-            <span class="step-chev">▸</span>
-          </summary>
-          <div class="step-body">
-            <div class="code-wrap">
-              <div class="code-block">
-                <span class="prompt">$ </span><span class="cmd">git clone</span>
-                <span class="string"
-                  >https://github.com/workato-devs/recipe-skills.git</span
-                ><br />
-                <span class="comment"
-                  ># then load the base skill + Salesforce + Slack into your
-                  agent —</span
-                ><br />
-                <span class="comment"
-                  ># loading differs by agent, so follow the repo's quick
-                  start:</span
-                ><br />
-                <span class="comment"
-                  >#
-                  https://github.com/workato-devs/recipe-skills#quick-start</span
-                >
-              </div>
-            </div>
-          </div>
-        </details>
-
-        <!-- 3 — Create project -->
+        <!-- 3 — Connect agent to AIRO -->
         <details class="step step--you">
           <summary>
             <span class="step-dot"></span><span class="step-n">3</span>
-            <span class="step-title">Create your project</span>
+            <span class="step-title">Connect your agent to AIRO</span>
             <span class="step-role">you</span>
-            <code class="step-cmd">wk init</code>
+            <code class="step-cmd">claude mcp add … /airo_mcp</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <p>
+              AIRO is an MCP server, so you add it to your agent like any other.
+              In Claude Code:
+            </p>
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="prompt">$ </span><span class="cmd">export</span>
+                <span class="string">WORKATO_API_TOKEN="&lt;your-token&gt;"</span
+                ><br />
+                <span class="prompt">$ </span
+                ><span class="cmd">claude mcp add</span>
+                <span class="flag">--transport</span> http
+                <span class="string">workato-airo-mcp-server</span>
+                <span class="string">https://app.trial.workato.com/airo_mcp</span>
+                \<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">--header</span>
+                <span class="string"
+                  >'Authorization: Bearer ${WORKATO_API_TOKEN}'</span
+                ><br />
+                <span class="comment"
+                  ># single quotes on purpose: Claude Code stores the reference
+                  and reads the token when it connects</span
+                >
+              </div>
+            </div>
+            <p>
+              Using another agent? Add an MCP server in its config with the same
+              URL and an <code>Authorization: Bearer &lt;your-token&gt;</code>
+              header —
+              <a href="https://docs.workato.com/en/airo/mcp/connect.html"
+                >Workato's setup guides</a
+              >
+              cover Cursor, Codex CLI, Claude Desktop, and more. On a paid
+              workspace, swap in your data center's URL (for example
+              <code>https://app.eu.workato.com/airo_mcp</code>).
+            </p>
+            <!--
+              REVIEW(alex): Sources:
+              - Command, server name, single-quote explanation: docs.workato.com/en/airo/mcp/connect/claude-code.html (API token option).
+              - Trial URL + per-region URLs, "Developer Sandbox workspaces use the trial URL", not available in CN:
+                docs.workato.com/en/airo/mcp/connect.html
+              - Header format "Authorization: Bearer <token>": Claude Code + Cursor pages.
+              - Clients listed in the docs: Claude Code, Claude Desktop, ChatGPT, Codex CLI, Cursor. There's no Windsurf page,
+                so the copy doesn't name Windsurf here.
+              Your test used a different server name (airo-trial-token). I used the docs' name, and the slash prompts
+              will read /workato-airo-mcp-server:airo etc. Please confirm.
+              OPEN (plan Q4): untested whether Claude Code picks up the new server without a restart. Also, the env var
+              has to exist in the shell Claude Code runs from. Do we tell people to export it before launching `claude`,
+              or to add it to their shell profile?
+              UNTESTED: `wk mcp connect airo --client claude-code --auth token` (plan Q5). Left out of the page.
+            -->
+            <div class="note note--warn">
+              <span class="note-label">Use the API token, not OAuth, on a trial</span>
+              <p>
+                Connecting with browser sign-in (OAuth) fails on a Developer
+                Sandbox with "does not support dynamic client registration".
+                The API-token setup above works.
+              </p>
+            </div>
+            <!-- REVIEW(alex): The error text is from your screenshot 4. Doc support: wk known-limitations.md says Developer Sandbox (trial) doesn't support OAuth for AIRO MCP. Workato's own AIRO docs say AIRO Connect supports OAuth and API tokens and don't mention a trial exception. -->
+            <div class="note note--tip">
+              <span class="note-label">Check the connection</span>
+              <p>
+                Ask your agent: <em>"List my Workato projects."</em> On a brand
+                new trial it finds none, and that's a pass: it reached AIRO.
+              </p>
+            </div>
+            <!-- REVIEW(alex): Verified by your screenshot 13 (0 projects on an empty workspace). Screenshots 10-11 (/mcp showing connected, 101 tools) could go here later. -->
+          </div>
+        </details>
+
+        <!-- 4 — Create project (agent) -->
+        <details class="step step--you">
+          <summary>
+            <span class="step-dot"></span><span class="step-n">4</span>
+            <span class="step-title">Have your agent create a project</span>
+            <span class="step-role">you → agent</span>
+            <code class="step-cmd">wk folders create</code>
             <span class="step-chev">▸</span>
           </summary>
           <div class="step-body">
             <div class="code-wrap">
               <div class="code-block">
-                <span class="prompt">$ </span
-                ><span class="cmd">cd</span> ~/github
-                <span class="comment"
-                  ># or wherever you keep working projects</span
+                <span class="cmd"
+                  >Use wk to create a new Workato project called quickstart,
+                  then</span
                 ><br />
-                <span class="prompt">$ </span><span class="cmd">wk init</span
-                ><br />
-                <span class="comment"># prompts (both free-text you type):</span
-                ><br />
-                <span class="comment"
-                  ># Project name: type a name (becomes the new directory)</span
-                ><br />
-                <span class="comment"
-                  ># Auth profile: the profile from step 1 (run `wk auth list`
-                  if unsure)</span
-                ><br />
-                <span class="prompt">$ </span><span class="cmd">cd</span>
-                <span class="string">&lt;project-name&gt;</span>
+                <span class="cmd">tell me its folder ID.</span>
               </div>
             </div>
             <p>
-              Scaffold the project before you prompt, so the agent writes the
-              recipe straight into a folder already mapped to your workspace —
-              then deploying later is just <code>wk push</code>, no setup
-              mid-flow.
+              AIRO builds recipes inside a project you point it at, but it
+              can't create one, so your agent makes it with <code>wk</code>
+              first. Check that it ran against the profile from step 2
+              (<code>wk auth status</code>). That keeps the project in the right
+              workspace.
             </p>
+            <!--
+              REVIEW(alex): PARTLY VERIFIED. Your test: AIRO asked for a folder ID and couldn't create one (screenshot 14),
+              and the agent created a project via wk but on the wrong profile.
+              Docs: the AIRO capability table (docs.workato.com/en/airo/mcp.html) doesn't list project or folder creation.
+              Not confirmed: whether `wk folders create` makes a *project* or a plain folder. The command reference only says
+              "Create a folder"; known-limitations.md says wk covers "folders and projects" and routes update/delete by `is_project`.
+              The step-cmd chip shows `wk folders create` until we see what the agent actually runs.
+              Things to check on the clean run: it's a project (shows under Projects in the UI), it's in the right workspace,
+              and AIRO accepts the folder ID it gets.
+              Alternative if this is clunky: drop this step and let the agent create the project when AIRO asks for a folder
+              during step 6.
+            -->
           </div>
         </details>
 
-        <!-- 4 — Prompt -->
+        <!-- 5 — Prompt -->
         <details class="step step--you">
           <summary>
-            <span class="step-dot"></span><span class="step-n">4</span>
+            <span class="step-dot"></span><span class="step-n">5</span>
             <span class="step-title">Prompt your agent</span>
             <span class="step-role">you → agent</span>
             <code class="step-cmd">“Build a Workato automation that…”</code>
@@ -1097,14 +1249,19 @@
               </div>
             </div>
             <div class="note note--tip">
-              <span class="note-label">The agent grounds before it writes</span>
+              <span class="note-label">AIRO may ask you questions</span>
               <p>
-                Guided by the skills, your agent confirms your exact connection
-                names and checks your Salesforce objects/fields exist. It asks —
-                it doesn't auto-detect your workspace, so answer with your real
-                connection names.
+                Your agent passes the build to AIRO, which can stop to ask where
+                to put the recipe. Point it at the project from step 4.
               </p>
             </div>
+            <!--
+              REVIEW(alex): Prompt is unchanged, per the plan. The old note ("The agent grounds before it writes") described
+              the skills, so I replaced it. "Asks where to put the recipe" is from your screenshot 14 (the greeting run).
+              We don't know yet what else AIRO asks on the Salesforce + Slack build (e.g. which connections to use).
+              Add those after the clean run.
+              Idea, not in the page: the `/…:recipe_builder` slash prompt (screenshot 9) as an alternative way to start.
+            -->
           </div>
         </details>
 
@@ -1112,19 +1269,20 @@
           Your agent builds — behind the scenes
         </div>
         <div class="lane-agent">
-          <!-- 5 — Compose -->
+          <!-- 6 — AIRO builds -->
           <details class="step step--agent">
             <summary>
-              <span class="step-dot"></span><span class="step-n">5</span>
-              <span class="step-title">Compose the recipe</span>
+              <span class="step-dot"></span><span class="step-n">6</span>
+              <span class="step-title">AIRO builds the recipe</span>
               <span class="step-role">agent</span>
-              <code class="step-cmd">onboard_new_hire.recipe.json</code>
+              <code class="step-cmd">AIRO MCP tools</code>
               <span class="step-chev">▸</span>
             </summary>
             <div class="step-body">
               <p>
-                The agent writes <code>onboard_new_hire.recipe.json</code> — the
-                multi-system flow in one file:
+                Your agent calls AIRO's tools to build
+                <code>onboard_new_hire</code> directly in your workspace, in the
+                project from step 4:
               </p>
               <ul>
                 <li>
@@ -1132,129 +1290,34 @@
                   <code>User</code> record by email.
                 </li>
                 <li>
-                  <strong>Slack</strong> — look them up, add them to
-                  <code>#team-welcome</code>, post the welcome message.
+                  <strong>Slack</strong> — add them to
+                  <code>#team-welcome</code> and post the welcome message.
                 </li>
                 <li>
                   <strong>API-endpoint trigger</strong> — so the recipe can be
-                  called as a tool in step 8.
+                  called over HTTP in step 7.
                 </li>
               </ul>
-            </div>
-          </details>
-
-          <!-- 6 — Lint -->
-          <details class="step step--agent">
-            <summary>
-              <span class="step-dot"></span><span class="step-n">6</span>
-              <span class="step-title">Lint-fix loop</span>
-              <span class="step-role">agent</span>
-              <code class="step-cmd">wk lint onboard_new_hire.recipe.json</code>
-              <span class="step-chev">▸</span>
-            </summary>
-            <div class="step-body">
-              <div class="note note--gate">
-                <span class="note-label">Why the agent runs this</span>
-                <p>
-                  Lint is a <strong>push gate</strong> —
-                  <code>wk push</code> refuses to deploy a recipe with errors.
-                  It's deterministic validation the agent can't fake (datapill
-                  syntax, schemas, control-flow), so the agent runs it and fixes
-                  until it's clean.
-                </p>
-              </div>
-              <div class="code-wrap">
-                <div class="code-block">
-                  <span class="prompt">$ </span><span class="cmd">wk lint</span>
-                  <span class="string">onboard_new_hire.recipe.json</span>
-                  <span class="flag">--skills-path</span>
-                  <span class="string">./recipe-skills/skills</span><br />
-                  <span class="comment"
-                    ># exit 0 = pass (warnings ok) 1 = lint errors 2 = invalid
-                    input</span
-                  >
-                </div>
-              </div>
+              <p>
+                AIRO builds and validates the recipe. It doesn't start, expose,
+                or test it. Your agent does that next with <code>wk</code>. And
+                since the recipe already lives in your workspace, there's
+                nothing to push.
+              </p>
+              <!--
+                REVIEW(alex): UNTESTED for this recipe. "Builds and validates but doesn't start/expose/test" is verified
+                only on the greeting recipe (screenshot 19). The docs' capability table says AIRO can "Create, edit,
+                search, and manage recipes", but doesn't say whether that includes starting them.
+                The three bullets restate what the prompt asks for, not observed AIRO output. Update them to match
+                what AIRO actually builds (step names, how it handles the Slack channel, etc.).
+                Removed from Path 1 (moves to Path 2): compose, the lint-fix loop, Inspect the graph, wk push.
+              -->
             </div>
           </details>
         </div>
         <!-- /lane-agent -->
 
-        <!-- your move — Inspect -->
-        <details class="step step--move">
-          <summary>
-            <span class="step-dot"></span><span class="step-n">◉</span>
-            <span class="step-title">Inspect the graph</span>
-            <span class="step-role">your move · optional</span>
-            <code class="step-cmd">preview icon · Cmd+Shift+V</code>
-            <span class="step-chev">▸</span>
-          </summary>
-          <div class="step-body">
-            <div class="code-wrap">
-              <div class="code-block">
-                <span class="comment"
-                  ># Open onboard_new_hire.recipe.json, then any of:</span
-                ><br />
-                <span class="comment"
-                  ># — click the preview icon, top-right of the editor (like
-                  Markdown preview)</span
-                ><br />
-                <span class="cmd">Cmd+Shift+V</span>
-                <span class="comment"># (Ctrl+Shift+V on Windows/Linux)</span
-                ><br />
-                <span class="comment"
-                  ># — or right-click the file → "Visualize Recipe"</span
-                >
-              </div>
-            </div>
-            <p>
-              Render the recipe as an interactive graph — click a node for its
-              inputs/outputs and jump to the source line. Watch as much or as
-              little as you want; an agent-confident run can skip straight to
-              deploy.
-            </p>
-          </div>
-        </details>
-
-        <div class="lane-agent">
-          <!-- 7 — Push -->
-          <details class="step step--agent">
-            <summary>
-              <span class="step-dot"></span><span class="step-n">7</span>
-              <span class="step-title">Push / deploy</span>
-              <span class="step-role">agent</span>
-              <code class="step-cmd">wk push</code>
-              <span class="step-chev">▸</span>
-            </summary>
-            <div class="step-body">
-              <div class="note note--tip">
-                <span class="note-label"
-                  >Push creates your connections for you</span
-                >
-                <p>
-                  Deploying goes through Workato's
-                  <strong>packaging APIs</strong>, so the platform creates any
-                  missing Salesforce and Slack connections (and folders) as part
-                  of importing the recipe — nothing to pre-build in the UI. You
-                  authorize them in the next step.
-                </p>
-              </div>
-              <div class="code-wrap">
-                <div class="code-block">
-                  <span class="prompt">$ </span><span class="cmd">wk push</span>
-                  <span class="flag">--dry-run</span>
-                  <span class="comment"># preview what will be created</span
-                  ><br />
-                  <span class="prompt">$ </span><span class="cmd">wk push</span>
-                  <span class="comment"># lints, then deploys</span>
-                </div>
-              </div>
-            </div>
-          </details>
-        </div>
-        <!-- /lane-agent -->
-
-        <!-- your move — Authorize + start -->
+        <!-- your move — Authorize connections -->
         <details class="step step--move">
           <summary>
             <span class="step-dot"></span><span class="step-n">◉</span>
@@ -1265,24 +1328,33 @@
           </summary>
           <div class="step-body">
             <p>
-              Authorize the connections the push just created: open the recipe
-              in Workato, click the <strong>Connections</strong> tab, click each
+              The recipe needs live Salesforce and Slack connections before it
+              can run, and signing in to them is yours to do. Open the recipe in
+              Workato, click the <strong>Connections</strong> tab, click each
               connection, and complete its sign-in in the right-hand panel.
             </p>
             <p>
-              That's your only hands-on bit here — once the connections are
-              live, your agent takes over again to start the recipe and run the
+              That's your only hands-on bit here. Once the connections are live,
+              your agent takes over again to start the recipe and run the
               self-test.
             </p>
+            <!--
+              REVIEW(alex): OPEN (plan Q1). Timing is unknown. Per the plan, AIRO can select existing connections but
+              can't authorize them. We don't know whether AIRO creates placeholder connections during the build, or
+              whether they must exist (and be signed in) before step 5. If they have to exist first, this checkpoint
+              moves up into "You set up", before the prompt.
+              The Connections-tab path is carried over from the old page (the wk push flow). Re-check that it looks the
+              same for an AIRO-built recipe.
+            -->
           </div>
         </details>
 
         <div class="lane-agent">
-          <!-- 8 — Expose + self-test -->
+          <!-- 7 — Start + expose + self-test -->
           <details class="step step--agent">
             <summary>
-              <span class="step-dot"></span><span class="step-n">8</span>
-              <span class="step-title">Expose &amp; self-test</span>
+              <span class="step-dot"></span><span class="step-n">7</span>
+              <span class="step-title">Start, expose &amp; self-test</span>
               <span class="step-role">agent, alone</span>
               <code class="step-cmd">wk recipes start · wk api … · curl</code>
               <span class="step-chev">▸</span>
@@ -1292,9 +1364,10 @@
                 <span class="note-label">The self-test, end to end</span>
                 <p>
                   With its connections authorized, your agent starts the recipe,
-                  wraps it as a live API endpoint, mints a key (printed once at
-                  creation, so it captures it), and calls the endpoint over HTTP
-                  — terminal-only, no human, no UI.
+                  wraps it as a live API endpoint, mints a key, and calls the
+                  endpoint over HTTP, all from the terminal. The key is shown
+                  only once, so the agent should save it somewhere private
+                  instead of printing it in chat.
                 </p>
               </div>
               <div class="code-wrap">
@@ -1303,8 +1376,7 @@
                   ><span class="cmd">wk recipes start</span>
                   <span class="string">&lt;recipe-id&gt;</span>
                   <span class="comment"
-                    ># connections are live now → start it (id from `wk
-                    status`)</span
+                    ># id from AIRO's build summary, or wk recipes list</span
                   >
                 </div>
               </div>
@@ -1342,6 +1414,16 @@
                   <span class="comment"># ← auth token, shown once</span>
                 </div>
               </div>
+              <!--
+                REVIEW(alex): The command sequence is verified with the greeting recipe on your trial (start, collection,
+                endpoint create + enable, client, key, curl). Command names match the wk command reference.
+                I carried over the exact flags (--name, --json, --collections) from the old page. Your agent chose its own,
+                so check them against what it runs on the clean pass.
+                Changed: the recipe-id comment used to say "id from `wk status`". Path 1 has no local wk project, so it now
+                points at AIRO's summary or `wk recipes list` (both exist; screenshot 19 shows AIRO reporting the ID).
+                Removed: the "Optional — also expose it as an MCP tool" note. The plan drops the MCP-server route because its
+                token is UI-reveal only.
+              -->
               <div class="note note--tip">
                 <span class="note-label"
                   >What's in <code>endpoint.json</code></span
@@ -1353,6 +1435,18 @@
                   <code>flow_id</code> (your recipe's ID).
                 </p>
               </div>
+              <div class="note note--warn">
+                <span class="note-label"
+                  ><code>wk api clients create</code> returns 401
+                  <code>missing_privilege</code>?</span
+                >
+                <p>
+                  The client role needs <strong>Tools → API platform →
+                  Clients &amp; access profiles</strong>. Add it in step 1 and
+                  let your agent retry.
+                </p>
+              </div>
+              <!-- REVIEW(alex): Verified by your test log (that 401 until Clients & access profiles was added). -->
               <p>
                 Then the agent calls the live endpoint and reads the result:
               </p>
@@ -1361,7 +1455,7 @@
                   <span class="prompt">$ </span><span class="cmd">curl</span>
                   <span class="flag">-X</span> POST
                   <span class="string"
-                    >&lt;collection-base-url&gt;/onboard</span
+                    >https://apim.trial.workato.com/&lt;handle&gt;/&lt;collection&gt;/onboard</span
                   >
                   \<br />
                   &nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">-H</span>
@@ -1373,30 +1467,19 @@
                   <span class="string">'{"email":"newhire@example.com"}'</span
                   ><br />
                   <span class="comment"
-                    ># →
-                    {"success":true,"slack_user_id":"U…","channel_id":"C…","message_ts":"…"}</span
+                    ># → the recipe's JSON response, confirming the new hire was
+                    added and welcomed</span
                   >
                 </div>
               </div>
-              <div class="note note--tip">
-                <span class="note-label"
-                  >Optional — also expose it as an MCP tool</span
-                >
-                <p>
-                  The same collection can back an MCP server for chat-based
-                  agent clients:
-                  <code
-                    >wk mcp servers create --name "Onboarding" --folder-id
-                    &lt;id&gt; --collection &lt;id&gt;</code
-                  >. Reveal its token in the UI (<strong
-                    >AI&nbsp;Hub → MCP&nbsp;Servers → User&nbsp;access →
-                    Developer&nbsp;MCP&nbsp;Token</strong
-                  >), then
-                  <code>claude mcp add onboarding &lt;mcp-url&gt;</code>. The
-                  curl self-test already proved it works — MCP just makes it
-                  callable from chat clients.
-                </p>
-              </div>
+              <!--
+                REVIEW(alex): The URL shape (apim.trial.workato.com/<handle>/<collection-slug>/<path>) and the API-TOKEN
+                header (case-insensitive) are from your test log and screenshot 41.
+                UNKNOWN: the response body. The old page showed {"success":true,"slack_user_id":…,"channel_id":…,"message_ts":…}
+                from the skills-built recipe. An AIRO-built recipe may return a different shape, so the comment stays generic.
+                Paste the real response from the clean run and I'll put it here. The same applies to the Slack step and the
+                payoff box below.
+              -->
             </div>
           </details>
         </div>
@@ -1413,10 +1496,10 @@
           </summary>
           <div class="step-body">
             <p>
-              The <code>success:true</code> response is the machine's word for
-              it — now see it for yourself. Open Slack and go to
-              <code>#team-welcome</code>: your demo new hire should be a member,
-              with a welcome message introducing them to the team. That's the
+              A successful response is the machine's word for it — now see it
+              for yourself. Open Slack and go to <code>#team-welcome</code>:
+              your demo new hire should be a member, with a welcome message
+              introducing them to the team. That's the
               Salesforce&nbsp;+&nbsp;Slack orchestration you built, running on
               one real call.
             </p>
@@ -1429,13 +1512,14 @@
           <p>
             Your agent might take a different path each run — but a successful
             one ends the same way: it calls
-            <strong>onboard_new_hire</strong> over HTTP, gets
-            <code>success:true</code> back, and the demo new hire appears in
+            <strong>onboard_new_hire</strong> over HTTP, gets a successful
+            response back, and the demo new hire appears in
             <code>#team-welcome</code>. That's a real governed call against the
             deployed endpoint — see it, and the Salesforce&nbsp;+&nbsp;Slack
             orchestration you built is working.
           </p>
         </div>
+        <!-- REVIEW(alex): The "success:true" wording was removed from the Slack step and here until we know the AIRO recipe's real response. -->
       </section>
     </div>
 
@@ -1448,8 +1532,20 @@
           <summary>
             <span class="s-chev">▸</span>
             If your agent gets stuck
-            <span class="s-count">· 5 tested redirects</span>
+            <span class="s-count">· 5 redirects</span>
           </summary>
+          <!--
+            REVIEW(alex): All five are kept for now, per your call. They come from the skills-driven build and have NOT been
+            re-tested under AIRO (plan Q3). The summary used to say "5 tested redirects"; I dropped "tested" until they are.
+            My guesses at what still applies:
+            - #5 (--region): still relevant, because step 2 still uses wk auth login. But see the REVIEW note in step 2;
+              this one may be stale on wk 1.1.0.
+            - #1 (callable recipe / genie skill instead of endpoint): plausible with AIRO too.
+            - #2-#4 (Salesforce extended_input_schema, Slack invite_user_to_conversation, Slack body wrapper): these were
+              about the agent hand-writing recipe JSON. AIRO builds the recipe, so they may not apply.
+            Candidate new redirects from your test: the two missing_privilege 401s (now inline in steps 2 and 7), the trial
+            OAuth failure (inline in step 3), and "AIRO asks for a folder ID" (step 4).
+          -->
           <div class="stuck-body">
             <p style="color: rgba(255, 255, 255, 0.72); margin-bottom: 16px">
               The loop is forgiving — when the agent wanders, one line of
@@ -1546,44 +1642,13 @@
     <div class="container">
       <section class="next">
         <h2>What to build next</h2>
-        <p>
-          You composed a governed, multi-system tool from one sentence. The same
-          loop covers everything else — point your agent at another connector
-          skill and go.
-        </p>
-        <div class="next-grid">
-          <a
-            class="next-card"
-            href="https://github.com/workato-devs/recipe-skills/tree/main/skills"
-          >
-            <div class="nc-title">More connector skills</div>
-            <div class="nc-desc">
-              Asana, Gmail, Jira, Stripe, Datatable — each one build away.
-            </div>
-          </a>
-          <a
-            class="next-card soon"
-            href="https://github.com/workato-devs/labs/discussions"
-          >
-            <div class="nc-title">Community examples</div>
-            <div class="nc-desc">
-              A gallery of real builds — share yours, borrow others'.
-            </div>
-          </a>
-          <a class="next-card" href="./principles.html">
-            <div class="nc-title">Why we build this way</div>
-            <div class="nc-desc">The five principles behind the toolkit.</div>
-          </a>
-          <a
-            class="next-card"
-            href="https://github.com/workato-devs/labs/discussions"
-          >
-            <div class="nc-title">Bring us a wall you hit</div>
-            <div class="nc-desc">
-              Community feedback flows straight into the roadmap.
-            </div>
-          </a>
-        </div>
+        <!--
+          REVIEW(alex): Emptied on purpose, per your call. The old intro and cards pointed at connector skills (the Path 1
+          flow doesn't use them). The old cards were: "More connector skills" (recipe-skills/skills), "Community examples"
+          (discussions, marked soon), "Why we build this way" (principles.html), and "Bring us a wall you hit" (discussions).
+          They're in git history if any are worth reusing. The .next-grid / .next-card CSS is still in place.
+        -->
+
       </section>
     </div>
 
