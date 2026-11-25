@@ -890,6 +890,46 @@
             <span class="step-chev">▸</span>
           </summary>
           <div class="step-body">
+            <div class="note note--tip">
+              <span class="note-label">What you're building</span>
+              <p>
+                An onboarding automation. Given a new hire's email, it finds
+                their <code>User</code> record in Salesforce, adds them to the
+                <code>#team-welcome</code> Slack channel, and posts a message
+                welcoming them to the team. It's exposed as a live API endpoint
+                called <code>onboard_new_hire</code>, which your agent calls at
+                the end to prove the whole thing works.
+              </p>
+            </div>
+            <p>
+              Before you start, you'll need two accounts to test in:
+            </p>
+            <ul>
+              <li>
+                <strong>Slack</strong> — a workspace you can test in. Slack has a
+                <a href="https://slack.com/pricing">free plan</a>. Create a
+                channel called <code>#team-welcome</code>.
+              </li>
+              <li>
+                <strong>Salesforce</strong> — a free
+                <a href="https://developer.salesforce.com/free-trials"
+                  >Developer Edition</a
+                >
+                account, with a <code>User</code> record for your demo new hire.
+              </li>
+            </ul>
+            <!--
+              REVIEW(alex): Sources: Slack Free plan ("$0 USD", "free forever"; up to 10 apps/integrations on Free):
+              https://slack.com/pricing. Salesforce "Developer Edition" (free, duration "Ongoing"):
+              https://developer.salesforce.com/free-trials. I linked that page because developer.salesforce.com/signup,
+              which its button links to, returned 404 to my fetcher. Please check the sign-up link works in a browser.
+              The docs don't say whether a Developer Edition org expires, so the page doesn't say.
+              "A User record for your demo new hire" is carried over from the runbook's pre-test checklist. Check whether
+              the Developer Edition's own admin user is enough for the test (email lookup), or whether people need to add one.
+              I put the story here at the top of step 0. If you'd rather it be visible without expanding a step, it could go
+              in the hero instead.
+            -->
+            <p>Then install <code>wk</code>:</p>
             <div class="code-wrap">
               <div class="code-block">
                 <span class="comment"># macOS / Linux — Homebrew</span><br />
@@ -948,11 +988,6 @@
               (screenshot 2). None of the AIRO docs pages I read give a trial length, so I left the number
               out of the page. Do you want it in? If so, is there a source we can cite?
             -->
-            <p>
-              You'll also need a Slack account you can test in and a Salesforce
-              demo account. Make a channel called <code>#team-welcome</code> in
-              Slack.
-            </p>
           </div>
         </details>
 
@@ -972,19 +1007,24 @@
             </p>
             <ul>
               <li>
-                <strong>API clients → Client roles → Add client role.</strong>
-                Give the role these permissions:
+                <strong>API clients → Client roles → Create client role.</strong>
+                In the top left corner, rename the role to
+                <code>quickstart-role</code>. Give the role these permissions:
                 <strong>Admin</strong> → Workspace details;
                 <strong>Projects</strong> → Recipes, Projects &amp; folders,
                 Connections, and Jobs (optional);
-                <strong>Tools</strong> → AIRO MCP Server, plus API platform →
-                Collections &amp; endpoints and Clients &amp; access profiles.
+                <strong>Tools</strong> → AIRO MCP tools → AIRO MCP Server, plus
+                API platform → Collections &amp; endpoints and Clients &amp;
+                access profiles. Click <strong>Save</strong> and go back to
+                <strong>API clients</strong> in Workspace admin.
               </li>
               <li>
-                <strong>API clients → Create API client.</strong> Name it,
-                assign the role, and set project access to
-                <strong>All projects</strong> — your agent creates a new project
-                in step 4.
+                <strong>API clients → Create API client.</strong> Name it
+                <code>quickstart-client</code> and assign it
+                <code>quickstart-role</code>, the role you just created. Grant
+                access to <strong>All projects</strong> for now — your agent
+                creates a new project in step 4. You can skip
+                <strong>Allowed IPs</strong>.
               </li>
               <li>
                 <strong>Copy the token</strong> (it starts with
@@ -997,6 +1037,10 @@
             </ul>
             <!--
               REVIEW(alex): Sources for this step:
+              - Button label: "Create client role" is from your UI check. The docs page says "Add client role", so the
+                docs may lag the UI. The AIRO MCP tools → AIRO MCP Server path also matches the AIRO docs ("AIRO MCP Server
+                checkbox in the AIRO MCP tools section"). The names quickstart-role / quickstart-client are my suggestions;
+                I kept them agent-neutral rather than "claude-…".
               - Navigation paths and "shown once": docs.workato.com/en/workato-api/api-clients.html
                 ("You will not be able to retrieve the API token again.")
               - "AIRO MCP Server" under the Tools tab: docs.workato.com/en/airo/mcp/connect.html
