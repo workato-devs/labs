@@ -903,37 +903,69 @@
               </p>
             </div>
             <p>
-              Before you start, you'll need two accounts to test in:
+              Before you start, you'll need <strong>two email addresses</strong>:
+              one for <strong>you</strong>, to set up Salesforce and Slack, and
+              one for your <strong>demo new hire</strong>, the person the
+              automation onboards. Then set up two accounts to test in:
             </p>
             <ul>
               <li>
                 <strong>Slack:</strong> a workspace you can test in. Slack has a
                 <a href="https://slack.com/pricing">free plan</a>, and creating
-                a workspace is easy! Once you have a workspace, create a public
-                channel called <code>#team-welcome</code>.
+                a workspace is easy! Create it with your email. Once you have a
+                workspace, create a public channel called
+                <code>#team-welcome</code>, then invite your new hire's email to
+                the workspace and accept the invite from that inbox. Don't add
+                them to <code>#team-welcome</code>; that's the automation's job.
               </li>
               <li>
                 <strong>Salesforce:</strong> a free
                 <a href="https://developer.salesforce.com/free-trials"
                   >Developer Edition</a
                 >
-                account. Your own login is a <code>User</code> record, so you
-                can use it as the demo new hire. Once you've created your
-                account, give yourself a Title and Department (open your user in
-                <strong>Setup &gt; Users &gt; Users</strong>, click
-                <strong>Edit</strong>, and set them). That way the welcome
-                message has something personalized to say. Use the same email
-                you used for Slack.
+                account, created with your email. Then add your new hire as a
+                user: in <strong>Setup &gt; Users &gt; Users</strong>, click
+                <strong>New User</strong>, enter their name and their email
+                (the same one you invited to Slack), and give them a Title and
+                Department. That way the welcome message has something
+                personalized to say. Salesforce also requires an
+                <strong>Alias</strong>, <strong>Username</strong> (the new
+                hire's email works), <strong>Nickname</strong>,
+                <strong>Role</strong> (any role), <strong>User License</strong>
+                (Salesforce), and <strong>Profile</strong> (Minimum Access -
+                Salesforce works). Then click <strong>Save</strong>.
               </li>
             </ul>
+            <div class="note note--warn">
+              <span class="note-label">Don't use your own email as the new hire</span>
+              <p>
+                You're already in <code>#team-welcome</code>, so Slack refuses
+                to invite you (<code>cant_invite_self</code>) and the run fails.
+                The new hire needs their own email, in both Salesforce and
+                Slack.
+              </p>
+            </div>
             <!--
               REVIEW(alex): Sources: Slack Free plan ("$0 USD", "free forever"; up to 10 apps/integrations on Free):
               https://slack.com/pricing. Salesforce "Developer Edition" (free, duration "Ongoing"):
               https://developer.salesforce.com/free-trials. I linked that page because developer.salesforce.com/signup,
               which its button links to, returned 404 to my fetcher. Please check the sign-up link works in a browser.
               The docs don't say whether a Developer Edition org expires, so the page doesn't say.
-              Salesforce bullet text is from you: the reader's own login is the demo new hire, with Title + Department set
-              via Setup > Users > Users > Edit, and the same email as Slack (so the Slack lookup by email matches).
+              Two-email setup is from you, after the test run failed: using your own email as the new hire made the Slack
+              invite step fail with cant_invite_self (HTTP 500 from the endpoint), because the connection's signed-in user
+              was the person being invited. That's verified by your run; the warning box states it.
+              UNTESTED / mine:
+              - "Accept the invite from that inbox": CONFIRMED by you. The new hire has to accept the Slack invite before
+                the automation can find them.
+              - "Don't add them to #team-welcome". My inference: if they're already in the channel, the invite step may fail
+                the same way (Slack's already_in_channel). Untested.
+              - Salesforce "New User" required fields: CONFIRMED from your screenshot (User Edit form). The required markers are on
+                Last Name, Alias, Email, Username, Nickname, Role, User License and Profile. The values on the page come from your
+                screenshot: User License "Salesforce" and Profile "Minimum Access - Salesforce". Your screenshot shows a Profile
+                error, so please confirm that's the profile that saved. "Any role" is my reading: your screenshot used a sample role.
+                Not on the page: Salesforce usernames must be unique across all Salesforce orgs, so if the email is already a
+                username somewhere, Save fails. Add a tip if that bites someone. Also untested: whether the new hire must
+                activate their Salesforce account (from the email Salesforce sends) before the lookup works.
               I put the story here at the top of step 0. If you'd rather it be visible without expanding a step, it could go
               in the hero instead.
             -->
@@ -1274,15 +1306,82 @@
               Things to check on the clean run: it's a project (shows under Projects in the UI), it's in the right workspace,
               and AIRO accepts the folder ID it gets.
               Alternative if this is clunky: drop this step and let the agent create the project when AIRO asks for a folder
-              during step 6.
+              during step 7.
             -->
           </div>
         </details>
 
-        <!-- 5 — Prompt -->
+        <!-- 5 — Create connections -->
         <details class="step step--you">
           <summary>
             <span class="step-dot"></span><span class="step-n">5</span>
+            <span class="step-title">Create your connections</span>
+            <span class="step-role">you</span>
+            <code class="step-cmd">your project → Create → Connection</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <p>
+              Your recipe needs to sign in to Salesforce and Slack, and this is
+              the one part your agent can't do for you. Neither AIRO nor the
+              <code>wk</code> CLI can create these connections, because both
+              apps sign in through OAuth: you approve access in your browser.
+            </p>
+            <p>
+              In Workato, open the project your agent created in step 4, then
+              click <strong>Create → Connection</strong> for each app:
+            </p>
+            <ul>
+              <li>
+                <strong>Salesforce:</strong> click <strong>Connect</strong>,
+                then log in with your Developer Edition username and password.
+              </li>
+              <li>
+                <strong>Slack:</strong> click <strong>Connect</strong>, then
+                <strong>Allow</strong> to give Workato access to your Slack
+                workspace.
+              </li>
+            </ul>
+            <p>
+              Sign in with <strong>your</strong> accounts from step 0, not the
+              new hire's, and check that each connection's
+              <strong>Location</strong> is your quickstart project.
+              Once both are signed in, you're ready to prompt.
+            </p>
+            <!--
+              REVIEW(alex): Why this step moved here: on your run, the agent stopped before building because the workspace
+              had no Salesforce or Slack connections (`wk connections list` and AIRO both came back empty), and it couldn't
+              create them because they're OAuth.
+              Sources:
+              - "Any project > Create > Connection", plus the Location drop-down for picking the project:
+                docs.workato.com/en/connections.html, and the Salesforce + Slack connector pages.
+              - Salesforce: OAuth 2.0 (Authorization Code Grant). Steps: "Click Connect", enter Username and Password,
+                "Click Log In". Works with Developer edition. Needs the "API Enabled" permission in Salesforce:
+                docs.workato.com/en/connectors/salesforce.html
+              - Slack: "supports OAuth 2.0 authentication. You must log in to Slack and authorize the permissions that
+                Workato requests." Steps: Connect, then Allow: docs.workato.com/en/connectors/slack.html
+              - Why wk/AIRO can't do it: the Developer API can only create OAuth connections if you supply an access +
+                refresh token pair. Without them it makes a "shell" connection in a Disconnected state:
+                docs.workato.com/en/workato-api/connections.html
+              UNTESTED / to check on your run:
+              - The connection wizard's exact labels (e.g. searching for the app before Connect, the connection name field).
+              - The Salesforce "Sandbox" drop-down. A Developer Edition isn't a sandbox, so it should stay at the
+                non-sandbox option. Confirm and I'll add it if people hesitate there.
+              - Does a Developer Edition user have "API Enabled" by default? I believe so, but it's unverified.
+              - Your agent asked for a Slack bot with channels:manage / chat:write / users:read.email that's a member of
+                #team-welcome. The Workato docs say the native Slack connector posts "as the authenticated user" by default,
+                with default scopes including channels:write, chat:write and users:read.email. So signing in as yourself
+                (already in #team-welcome) should be enough. I left the bot/scope advice off the page until we see it work.
+              - Your agent also warned the live test posts for real in #team-welcome. Readers run it in their own test workspace
+                with a demo new hire, so I didn't add a warning. Say if you want one.
+            -->
+          </div>
+        </details>
+
+        <!-- 6 — Prompt -->
+        <details class="step step--you">
+          <summary>
+            <span class="step-dot"></span><span class="step-n">6</span>
             <span class="step-title">Prompt your agent</span>
             <span class="step-role">you → agent</span>
             <code class="step-cmd">“Build a Workato automation that…”</code>
@@ -1334,10 +1433,10 @@
           Your agent builds behind the scenes
         </div>
         <div class="lane-agent">
-          <!-- 6 — AIRO builds -->
+          <!-- 7 — AIRO builds -->
           <details class="step step--agent">
             <summary>
-              <span class="step-dot"></span><span class="step-n">6</span>
+              <span class="step-dot"></span><span class="step-n">7</span>
               <span class="step-title">AIRO builds the recipe</span>
               <span class="step-role">agent</span>
               <code class="step-cmd">AIRO MCP tools</code>
@@ -1361,7 +1460,7 @@
                 </li>
                 <li>
                   <strong>API-endpoint trigger</strong>, so the recipe can be
-                  called over HTTP in step 7.
+                  called over HTTP in step 8.
                 </li>
               </ul>
               <p>
@@ -1380,46 +1479,11 @@
               -->
             </div>
           </details>
-        </div>
-        <!-- /lane-agent -->
 
-        <!-- your move — Authorize connections -->
-        <details class="step step--move">
-          <summary>
-            <span class="step-dot"></span><span class="step-n">◉</span>
-            <span class="step-title">Authorize connections</span>
-            <span class="step-role">your move</span>
-            <code class="step-cmd">recipe → Connections → sign in</code>
-            <span class="step-chev">▸</span>
-          </summary>
-          <div class="step-body">
-            <p>
-              The recipe needs live Salesforce and Slack connections before it
-              can run, and signing in to them is yours to do. Open the recipe in
-              Workato, click the <strong>Connections</strong> tab, click each
-              connection, and complete its sign-in in the right-hand panel.
-            </p>
-            <p>
-              That's your only hands-on bit here. Once the connections are live,
-              your agent takes over again to start the recipe and run the
-              self-test.
-            </p>
-            <!--
-              REVIEW(alex): OPEN (plan Q1). Timing is unknown. Per the plan, AIRO can select existing connections but
-              can't authorize them. We don't know whether AIRO creates placeholder connections during the build, or
-              whether they must exist (and be signed in) before step 5. If they have to exist first, this checkpoint
-              moves up into "You set up", before the prompt.
-              The Connections-tab path is carried over from the old page (the wk push flow). Re-check that it looks the
-              same for an AIRO-built recipe.
-            -->
-          </div>
-        </details>
-
-        <div class="lane-agent">
-          <!-- 7 — Start + expose + self-test -->
+          <!-- 8 — Start + expose + self-test -->
           <details class="step step--agent">
             <summary>
-              <span class="step-dot"></span><span class="step-n">7</span>
+              <span class="step-dot"></span><span class="step-n">8</span>
               <span class="step-title">Start, expose &amp; self-test</span>
               <span class="step-role">agent, alone</span>
               <code class="step-cmd">wk recipes start · wk api … · curl</code>
@@ -1598,7 +1662,7 @@
           <summary>
             <span class="s-chev">▸</span>
             If your agent gets stuck
-            <span class="s-count">· 5 redirects</span>
+            <span class="s-count">· 6 redirects</span>
           </summary>
           <!--
             REVIEW(alex): All five are kept for now, per your call. They come from the skills-driven build and have NOT been
@@ -1611,6 +1675,13 @@
               about the agent hand-writing recipe JSON. AIRO builds the recipe, so they may not apply.
             Candidate new redirects from your test: the two missing_privilege 401s (now inline in steps 2 and 7), the trial
             OAuth failure (inline in step 3), and "AIRO asks for a folder ID" (step 4).
+            NEW, first in the list: the raw Slack mention bug. Seen on your AIRO run (Nov 2026): the welcome message posted
+            the literal text "<@U…>" instead of the new hire's name. You told the agent, and it fixed the recipe; the next
+            message used their name. This one IS tested under AIRO. The redirect wording is mine, so swap in the exact line you
+            gave the agent if it differs. I didn't state a cause on the page (e.g. how the Slack action formats the message);
+            that's unverified.
+            Also mine: "remove the current one from #team-welcome first" before re-running. Your second screenshot shows the
+            new hire being added again, so I assumed you removed them in between. If you didn't need to, cut that sentence.
           -->
           <div class="stuck-body">
             <p style="color: rgba(255, 255, 255, 0.72); margin-bottom: 16px">
@@ -1618,6 +1689,23 @@
               redirection puts it back. These are the snags worth a ready-made
               nudge:
             </p>
+
+            <div class="note note--warn">
+              <span class="note-label"
+                >The welcome message shows <code>&lt;@U…&gt;</code> instead of the
+                new hire's name</span
+              >
+              <p>
+                Redirect:
+                <em
+                  >"The Slack message shows the raw user ID instead of their
+                  name. Use the new hire's name from Salesforce in the welcome
+                  message."</em
+                >
+                Then call the endpoint again with a fresh new hire, or remove
+                the current one from <code>#team-welcome</code> first.
+              </p>
+            </div>
 
             <div class="note note--warn">
               <span class="note-label"
