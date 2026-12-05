@@ -823,18 +823,6 @@
     <div class="teal-rule"></div>
 
     <!-- ────────── Hero ────────── -->
-    <!--
-      REVIEW(alex): Path 1 (AIRO MCP, agent-driven) text pass, Nov 25 2026.
-      Every note to you starts with "REVIEW(alex):", so `grep -n "REVIEW(alex)" quickstart.html` finds them all.
-      Sources checked for this pass:
-        - AIRO Connect overview + auth:  https://docs.workato.com/en/airo/mcp.html
-        - AIRO Connect setup + URLs:     https://docs.workato.com/en/airo/mcp/connect.html
-        - Claude Code setup:             https://docs.workato.com/en/airo/mcp/connect/claude-code.html
-        - API clients + roles:           https://docs.workato.com/en/workato-api/api-clients.html
-        - wk README (install, auth):     https://github.com/workato-devs/wk/blob/main/README.md
-        - wk role/permission map:        https://github.com/workato-devs/wk/blob/main/docs/known-limitations.md
-        - wk command list:               https://github.com/workato-devs/wk/blob/main/docs/command-reference.md
-    -->
     <div class="container">
       <header class="qs-hero">
         <span class="kicker">Quickstart</span>
@@ -853,14 +841,12 @@
           Salesforce&nbsp;+&nbsp;Slack orchestration into one agent-callable
           tool is what only Workato makes possible.
         </p>
-        <!-- REVIEW(alex): "Workato's AI automation engineer" is the docs' own wording (docs.workato.com/en/airo.html). -->
         <div class="portability">
           These examples use one agent for concreteness, but the toolkit is
           <strong>open by design</strong>: no vendor-specific commands, nothing
           tied to one agent. Use it with Claude, Cursor, Windsurf, Codex, or any
           other.
         </div>
-        <!-- REVIEW(alex): Box left as is, per our chat. Step 3 shows the Claude Code command as the example and tells other agents to use the same URL + header in their own MCP config. -->
       </header>
     </div>
 
@@ -932,8 +918,10 @@
                 <strong>Alias</strong>, <strong>Username</strong> (the new
                 hire's email works), <strong>Nickname</strong>,
                 <strong>Role</strong> (any role), <strong>User License</strong>
-                (Salesforce), and <strong>Profile</strong> (Minimum Access -
-                Salesforce works). Then click <strong>Save</strong>.
+                (Salesforce), and <strong>Profile</strong> (for example,
+                Minimum Access - Salesforce). Then click <strong>Save</strong>.
+                Salesforce emails the new hire a link to set their password;
+                open it from their inbox and set one.
               </li>
             </ul>
             <div class="note note--warn">
@@ -945,30 +933,6 @@
                 Slack.
               </p>
             </div>
-            <!--
-              REVIEW(alex): Sources: Slack Free plan ("$0 USD", "free forever"; up to 10 apps/integrations on Free):
-              https://slack.com/pricing. Salesforce "Developer Edition" (free, duration "Ongoing"):
-              https://developer.salesforce.com/free-trials. I linked that page because developer.salesforce.com/signup,
-              which its button links to, returned 404 to my fetcher. Please check the sign-up link works in a browser.
-              The docs don't say whether a Developer Edition org expires, so the page doesn't say.
-              Two-email setup is from you, after the test run failed: using your own email as the new hire made the Slack
-              invite step fail with cant_invite_self (HTTP 500 from the endpoint), because the connection's signed-in user
-              was the person being invited. That's verified by your run; the warning box states it.
-              UNTESTED / mine:
-              - "Accept the invite from that inbox": CONFIRMED by you. The new hire has to accept the Slack invite before
-                the automation can find them.
-              - "Don't add them to #team-welcome". My inference: if they're already in the channel, the invite step may fail
-                the same way (Slack's already_in_channel). Untested.
-              - Salesforce "New User" required fields: CONFIRMED from your screenshot (User Edit form). The required markers are on
-                Last Name, Alias, Email, Username, Nickname, Role, User License and Profile. The values on the page come from your
-                screenshot: User License "Salesforce" and Profile "Minimum Access - Salesforce". Your screenshot shows a Profile
-                error, so please confirm that's the profile that saved. "Any role" is my reading: your screenshot used a sample role.
-                Not on the page: Salesforce usernames must be unique across all Salesforce orgs, so if the email is already a
-                username somewhere, Save fails. Add a tip if that bites someone. Also untested: whether the new hire must
-                activate their Salesforce account (from the email Salesforce sends) before the lookup works.
-              I put the story here at the top of step 0. If you'd rather it be visible without expanding a step, it could go
-              in the hero instead.
-            -->
             <p>Then install <code>wk</code>:</p>
             <div class="code-wrap">
               <div class="code-block">
@@ -994,15 +958,6 @@
                 >
               </div>
             </div>
-            <!--
-              REVIEW(alex): Install + upgrade commands are from the wk README. The Scoop bucket name changed
-              from "workato-devs" (old page) to "workato", and the install is now "workato/wk".
-              wk v1.1.0 was released Oct 17 2026 (GitHub releases).
-              Open: Path 1 may not actually need 1.1.0. It's only required for `wk mcp connect`, which
-              step 3 doesn't use (still untested). I kept the 1.1.0 requirement per the plan.
-              Removed from Path 1 (moves to Path 2): recipe-lint, `wk plugins install`, the visualizer
-              extension, the skills clone.
-            -->
             <div class="note note--tip">
               <span class="note-label">No Workato workspace yet?</span>
               <p>
@@ -1018,16 +973,11 @@
             <div class="note note--warn">
               <span class="note-label">AIRO is a time-limited trial</span>
               <p>
-                On a trial workspace, AIRO runs as a free trial. A banner on
+                On a trial workspace, AIRO is a 30-day free trial. A banner on
                 your Projects page shows how many days you have left, so run
                 this quickstart while it's active.
               </p>
             </div>
-            <!--
-              REVIEW(alex): The 30-day length (ending Dec 24 2026 on your account) comes from your banner
-              (screenshot 2). None of the AIRO docs pages I read give a trial length, so I left the number
-              out of the page. Do you want it in? If so, is there a source we can cite?
-            -->
           </div>
         </details>
 
@@ -1078,26 +1028,6 @@
                 <code>wrkatrial-</code> prefix) into the terminal to connect.
               </li>
             </ul>
-            <!--
-              REVIEW(alex): Sources for this step:
-              - Button label: "Create client role" is from your UI check. The docs page says "Add client role", so the
-                docs may lag the UI. The AIRO MCP tools → AIRO MCP Server path also matches the AIRO docs ("AIRO MCP Server
-                checkbox in the AIRO MCP tools section"). The names quickstart-role / quickstart-client are my suggestions;
-                I kept them agent-neutral rather than "claude-…".
-              - Navigation paths and "shown once": docs.workato.com/en/workato-api/api-clients.html
-                ("You will not be able to retrieve the API token again.")
-              - "AIRO MCP Server" under the Tools tab: docs.workato.com/en/airo/mcp/connect.html
-              - "starts with wrkatrial" / "wrkatrial-" prefix: from your trial token. The wk README only says "starts with wrk",
-                and the Workato docs don't mention a prefix. This is likely trial-specific; paid workspaces probably use a
-                different prefix. Untested.
-              - "Create client" button label: from your UI check.
-              - Tab/section/permission labels: your screenshots 5, 29-30, 43, plus wk known-limitations.md,
-                which mirrors the Client Role editor. The Workato docs page doesn't list permission names.
-              UNTESTED: Projects → Connections (it's from the wk map, not confirmed by an error). Jobs is optional.
-              "All projects" is my inference: wk's calls are limited by the client's project access, and
-              the project doesn't exist yet when you create the client. Please confirm on the clean run.
-              (The AIRO token itself isn't limited by project access; see the warning below.)
-            -->
             <div class="note note--warn">
               <span class="note-label">This token can do a lot. Keep it private</span>
               <p>
@@ -1110,7 +1040,6 @@
                 >
               </p>
             </div>
-            <!-- REVIEW(alex): Docs wording: the API token acts as "The workspace owner", has "environment-wide access", and other role privileges and project access settings "don't limit that access" (docs.workato.com/en/airo/mcp.html; also stated in wk known-limitations.md). -->
           </div>
         </details>
 
@@ -1155,19 +1084,6 @@
               <strong>profile name</strong> is the label <code>wk</code> saves
               these credentials under. The suggested default is fine.
             </p>
-            <!--
-              REVIEW(alex): CONFLICT TO RESOLVE ON THE CLEAN RUN.
-              - The wk README documents flags only (`wk auth login --token <t> --environment <env> [--region <r>]`),
-                says region defaults to `us`, and gives the profile name format `<region>-<workspace-slug>-<environment>`.
-              - Your 1.1.0 test log shows a Region prompt ("Region [trial]") and a Profile name prompt.
-              - The old page warned that region can't be answered at a prompt (true on an older wk, per the old redirect #5).
-              I kept `--region trial` on the command because it works in every case above, and I dropped the old
-              "set the region on the command, not at a prompt" warning box. Questions for you:
-              (1) On 1.1.0, does bare `wk auth login` prompt for Region, and does it still 401?
-              (2) With `--region trial` passed, does the Region prompt still appear? If so, I'll add it to the comment list.
-              (3) Are the API token / Environment prompts still exact? They're carried over from the old page.
-              Region list is from the wk README. Note AIRO also has kr and uk data centers, which wk doesn't list.
-            -->
             <div class="note note--warn">
               <span class="note-label"
                 >Login fails with 401 <code>missing_privilege</code>?</span
@@ -1178,7 +1094,6 @@
                 then run <code>wk auth login</code> again.
               </p>
             </div>
-            <!-- REVIEW(alex): Verified by your test log (401 on /users/me until Workspace details was on). wk README also lists Admin → Workspace details as required; known-limitations.md maps it to GET /users/me. -->
           </div>
         </details>
 
@@ -1242,21 +1157,6 @@
               workspace, swap in your data center's URL (for example
               <code>https://app.eu.workato.com/airo_mcp</code>).
             </p>
-            <!--
-              REVIEW(alex): Sources:
-              - Command, server name, single-quote explanation: docs.workato.com/en/airo/mcp/connect/claude-code.html (API token option).
-              - Trial URL + per-region URLs, "Developer Sandbox workspaces use the trial URL", not available in CN:
-                docs.workato.com/en/airo/mcp/connect.html
-              - Header format "Authorization: Bearer <token>": Claude Code + Cursor pages.
-              - Clients listed in the docs: Claude Code, Claude Desktop, ChatGPT, Codex CLI, Cursor. There's no Windsurf page,
-                so the copy doesn't name Windsurf here.
-              Your test used a different server name (airo-trial-token). I used the docs' name, and the slash prompts
-              will read /workato-airo-mcp-server:airo etc. Please confirm.
-              OPEN (plan Q4): untested whether Claude Code picks up the new server without a restart. Also, the env var
-              has to exist in the shell Claude Code runs from. Do we tell people to export it before launching `claude`,
-              or to add it to their shell profile?
-              UNTESTED: `wk mcp connect airo --client claude-code --auth token` (plan Q5). Left out of the page.
-            -->
             <div class="note note--tip">
               <span class="note-label">Check the connection</span>
               <p>
@@ -1264,7 +1164,6 @@
                 is a brand new trial, it won't find any. We expect that.
               </p>
             </div>
-            <!-- REVIEW(alex): Verified by your screenshot 13 (0 projects on an empty workspace). Screenshots 10-11 (/mcp showing connected, 101 tools) could go here later. -->
           </div>
         </details>
 
@@ -1296,18 +1195,6 @@
               (<code>wk auth status</code>). That keeps the project in the right
               workspace.
             </p>
-            <!--
-              REVIEW(alex): PARTLY VERIFIED. Your test: AIRO asked for a folder ID and couldn't create one (screenshot 14),
-              and the agent created a project via wk but on the wrong profile.
-              Docs: the AIRO capability table (docs.workato.com/en/airo/mcp.html) doesn't list project or folder creation.
-              Not confirmed: whether `wk folders create` makes a *project* or a plain folder. The command reference only says
-              "Create a folder"; known-limitations.md says wk covers "folders and projects" and routes update/delete by `is_project`.
-              The step-cmd chip shows `wk folders create` until we see what the agent actually runs.
-              Things to check on the clean run: it's a project (shows under Projects in the UI), it's in the right workspace,
-              and AIRO accepts the folder ID it gets.
-              Alternative if this is clunky: drop this step and let the agent create the project when AIRO asks for a folder
-              during step 7.
-            -->
           </div>
         </details>
 
@@ -1348,33 +1235,6 @@
               <strong>Location</strong> is your quickstart project.
               Once both are signed in, you're ready to prompt.
             </p>
-            <!--
-              REVIEW(alex): Why this step moved here: on your run, the agent stopped before building because the workspace
-              had no Salesforce or Slack connections (`wk connections list` and AIRO both came back empty), and it couldn't
-              create them because they're OAuth.
-              Sources:
-              - "Any project > Create > Connection", plus the Location drop-down for picking the project:
-                docs.workato.com/en/connections.html, and the Salesforce + Slack connector pages.
-              - Salesforce: OAuth 2.0 (Authorization Code Grant). Steps: "Click Connect", enter Username and Password,
-                "Click Log In". Works with Developer edition. Needs the "API Enabled" permission in Salesforce:
-                docs.workato.com/en/connectors/salesforce.html
-              - Slack: "supports OAuth 2.0 authentication. You must log in to Slack and authorize the permissions that
-                Workato requests." Steps: Connect, then Allow: docs.workato.com/en/connectors/slack.html
-              - Why wk/AIRO can't do it: the Developer API can only create OAuth connections if you supply an access +
-                refresh token pair. Without them it makes a "shell" connection in a Disconnected state:
-                docs.workato.com/en/workato-api/connections.html
-              UNTESTED / to check on your run:
-              - The connection wizard's exact labels (e.g. searching for the app before Connect, the connection name field).
-              - The Salesforce "Sandbox" drop-down. A Developer Edition isn't a sandbox, so it should stay at the
-                non-sandbox option. Confirm and I'll add it if people hesitate there.
-              - Does a Developer Edition user have "API Enabled" by default? I believe so, but it's unverified.
-              - Your agent asked for a Slack bot with channels:manage / chat:write / users:read.email that's a member of
-                #team-welcome. The Workato docs say the native Slack connector posts "as the authenticated user" by default,
-                with default scopes including channels:write, chat:write and users:read.email. So signing in as yourself
-                (already in #team-welcome) should be enough. I left the bot/scope advice off the page until we see it work.
-              - Your agent also warned the live test posts for real in #team-welcome. Readers run it in their own test workspace
-                with a demo new hire, so I didn't add a warning. Say if you want one.
-            -->
           </div>
         </details>
 
@@ -1413,19 +1273,14 @@
               </div>
             </div>
             <div class="note note--tip">
-              <span class="note-label">AIRO may ask you questions</span>
+              <span class="note-label">Your agent may check in with you</span>
               <p>
-                Your agent passes the build to AIRO, which can stop to ask where
-                to put the recipe. Point it at the project from step 4.
+                AIRO doesn't ask questions. Since you have one Salesforce and
+                one Slack connection, it picks them automatically. Your agent
+                may still check in, for example to ask which email to test
+                with. Give it your demo new hire's email from step 0.
               </p>
             </div>
-            <!--
-              REVIEW(alex): Prompt is unchanged, per the plan. The old note ("The agent grounds before it writes") described
-              the skills, so I replaced it. "Asks where to put the recipe" is from your screenshot 14 (the greeting run).
-              We don't know yet what else AIRO asks on the Salesforce + Slack build (e.g. which connections to use).
-              Add those after the clean run.
-              Idea, not in the page: the `/…:recipe_builder` slash prompt (screenshot 9) as an alternative way to start.
-            -->
           </div>
         </details>
 
@@ -1469,14 +1324,6 @@
                 since the recipe already lives in your workspace, there's
                 nothing to push.
               </p>
-              <!--
-                REVIEW(alex): UNTESTED for this recipe. "Builds and validates but doesn't start/expose/test" is verified
-                only on the greeting recipe (screenshot 19). The docs' capability table says AIRO can "Create, edit,
-                search, and manage recipes", but doesn't say whether that includes starting them.
-                The three bullets restate what the prompt asks for, not observed AIRO output. Update them to match
-                what AIRO actually builds (step names, how it handles the Slack channel, etc.).
-                Removed from Path 1 (moves to Path 2): compose, the lint-fix loop, Inspect the graph, wk push.
-              -->
             </div>
           </details>
 
@@ -1544,16 +1391,6 @@
                   <span class="comment"># ← auth token, shown once</span>
                 </div>
               </div>
-              <!--
-                REVIEW(alex): The command sequence is verified with the greeting recipe on your trial (start, collection,
-                endpoint create + enable, client, key, curl). Command names match the wk command reference.
-                I carried over the exact flags (--name, --json, --collections) from the old page. Your agent chose its own,
-                so check them against what it runs on the clean pass.
-                Changed: the recipe-id comment used to say "id from `wk status`". Path 1 has no local wk project, so it now
-                points at AIRO's summary or `wk recipes list` (both exist; screenshot 19 shows AIRO reporting the ID).
-                Removed: the "Optional — also expose it as an MCP tool" note. The plan drops the MCP-server route because its
-                token is UI-reveal only.
-              -->
               <div class="note note--tip">
                 <span class="note-label"
                   >What's in <code>endpoint.json</code></span
@@ -1576,7 +1413,6 @@
                   let your agent retry.
                 </p>
               </div>
-              <!-- REVIEW(alex): Verified by your test log (that 401 until Clients & access profiles was added). -->
               <p>
                 Then the agent calls the live endpoint and reads the result:
               </p>
@@ -1602,14 +1438,6 @@
                   >
                 </div>
               </div>
-              <!--
-                REVIEW(alex): The URL shape (apim.trial.workato.com/<handle>/<collection-slug>/<path>) and the API-TOKEN
-                header (case-insensitive) are from your test log and screenshot 41.
-                UNKNOWN: the response body. The old page showed {"success":true,"slack_user_id":…,"channel_id":…,"message_ts":…}
-                from the skills-built recipe. An AIRO-built recipe may return a different shape, so the comment stays generic.
-                Paste the real response from the clean run and I'll put it here. The same applies to the Slack step and the
-                payoff box below.
-              -->
             </div>
           </details>
         </div>
@@ -1649,7 +1477,6 @@
             orchestration you built is working.
           </p>
         </div>
-        <!-- REVIEW(alex): The "success:true" wording was removed from the Slack step and here until we know the AIRO recipe's real response. -->
       </section>
     </div>
 
@@ -1662,32 +1489,12 @@
           <summary>
             <span class="s-chev">▸</span>
             If your agent gets stuck
-            <span class="s-count">· 6 redirects</span>
+            <span class="s-count">· 1 redirect</span>
           </summary>
-          <!--
-            REVIEW(alex): All five are kept for now, per your call. They come from the skills-driven build and have NOT been
-            re-tested under AIRO (plan Q3). The summary used to say "5 tested redirects"; I dropped "tested" until they are.
-            My guesses at what still applies:
-            - #5 (--region): still relevant, because step 2 still uses wk auth login. But see the REVIEW note in step 2;
-              this one may be stale on wk 1.1.0.
-            - #1 (callable recipe / genie skill instead of endpoint): plausible with AIRO too.
-            - #2-#4 (Salesforce extended_input_schema, Slack invite_user_to_conversation, Slack body wrapper): these were
-              about the agent hand-writing recipe JSON. AIRO builds the recipe, so they may not apply.
-            Candidate new redirects from your test: the two missing_privilege 401s (now inline in steps 2 and 7), the trial
-            OAuth failure (inline in step 3), and "AIRO asks for a folder ID" (step 4).
-            NEW, first in the list: the raw Slack mention bug. Seen on your AIRO run (Nov 2026): the welcome message posted
-            the literal text "<@U…>" instead of the new hire's name. You told the agent, and it fixed the recipe; the next
-            message used their name. This one IS tested under AIRO. The redirect wording is mine, so swap in the exact line you
-            gave the agent if it differs. I didn't state a cause on the page (e.g. how the Slack action formats the message);
-            that's unverified.
-            Also mine: "remove the current one from #team-welcome first" before re-running. Your second screenshot shows the
-            new hire being added again, so I assumed you removed them in between. If you didn't need to, cut that sentence.
-          -->
           <div class="stuck-body">
             <p style="color: rgba(255, 255, 255, 0.72); margin-bottom: 16px">
               The loop is forgiving: when the agent wanders, one line of
-              redirection puts it back. These are the snags worth a ready-made
-              nudge:
+              redirection puts it back. Here's the snag we've seen so far:
             </p>
 
             <div class="note note--warn">
@@ -1706,84 +1513,6 @@
                 the current one from <code>#team-welcome</code> first.
               </p>
             </div>
-
-            <div class="note note--warn">
-              <span class="note-label"
-                >It built a "callable recipe" or "genie skill" instead of an
-                endpoint</span
-              >
-              <p>
-                Redirect: <em>"Rebuild it with an API-endpoint trigger."</em> A
-                recipe-function or genie skill can't be self-tested over plain
-                HTTP, and genie skills force identity-based MCP auth that the
-                CLI can't hand you a token for.
-              </p>
-            </div>
-
-            <div class="note note--warn">
-              <span class="note-label"
-                >The Salesforce search fails with <code>MALFORMED_QUERY</code> /
-                "field not present"</span
-              >
-              <p>
-                Redirect:
-                <em
-                  >"Keep <code>sobject_name</code>, <code>limit</code>, and
-                  <code>field_list</code> out of the action's
-                  <code>extended_input_schema</code>. List only the SObject's
-                  real fields."</em
-                >
-                Those are reserved config keys; in the schema they leak into the
-                SOQL <code>WHERE</code> clause.
-              </p>
-            </div>
-
-            <div class="note note--warn">
-              <span class="note-label"
-                >It can't add the new hire to <code>#team-welcome</code></span
-              >
-              <p>
-                Redirect:
-                <em
-                  >"Use <code>invite_user_to_conversation</code> (not
-                  <code>…_to_channel</code>), and resolve the channel to an ID
-                  via <code>conversations.list</code>. There's no
-                  add-by-name."</em
-                >
-              </p>
-            </div>
-
-            <div class="note note--warn">
-              <span class="note-label"
-                >A Slack step returns <code>nil</code> / "no method 'where' for
-                nil"</span
-              >
-              <p>
-                Redirect:
-                <em
-                  >"Native Slack adhoc output isn't body-wrapped, so reference
-                  <code>["channels"]</code>, not
-                  <code>["body","channels"]</code>."</em
-                >
-                (Only the Workbot <code>slack_bot</code> adhoc uses a
-                <code>body</code> wrapper.)
-              </p>
-            </div>
-
-            <div class="note note--warn">
-              <span class="note-label"
-                ><code>wk auth login</code> 401s before you can paste the
-                token</span
-              >
-              <p>
-                Redirect:
-                <em
-                  >"Pass <code>--region</code> as a flag (e.g.
-                  <code>--region trial</code>)"</em
-                >. It can't be answered at a prompt, and a token from one region
-                401s against another.
-              </p>
-            </div>
           </div>
         </details>
       </section>
@@ -1795,12 +1524,6 @@
     <div class="container">
       <section class="next">
         <h2>What to build next</h2>
-        <!--
-          REVIEW(alex): Emptied on purpose, per your call. The old intro and cards pointed at connector skills (the Path 1
-          flow doesn't use them). The old cards were: "More connector skills" (recipe-skills/skills), "Community examples"
-          (discussions, marked soon), "Why we build this way" (principles.html), and "Bring us a wall you hit" (discussions).
-          They're in git history if any are worth reusing. The .next-grid / .next-card CSS is still in place.
-        -->
 
       </section>
     </div>
