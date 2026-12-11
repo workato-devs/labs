@@ -136,7 +136,7 @@ In Workato:
    - In the top left corner, rename the role to `quickstart-role`.
    - Give the role these permissions:
      - **Admin** → Workspace details
-     - **Projects** → Recipes, Projects & folders, Connections, and Jobs (optional)
+     - **Projects** → Project Assets → Recipes, Projects & Folders, Connections, and Jobs
      - **Tools** → AIRO MCP tools → AIRO MCP Server
      - **Tools** → API platform → Collections & endpoints, and Clients & access profiles
    - Click **Save**, then go back to **Workspace admin → API clients**.
@@ -146,7 +146,7 @@ In Workato:
    - **Project access:** All projects for now. The agent creates a new project in step 4.
    - **Allowed IPs:** skip
    - Click **Create client**.
-3. **Copy the token.** On a trial it starts with `wrkatrial-`. It's shown once. The tester pastes the
+3. **Copy the token.** It starts with `wrka`. It's shown once. The tester pastes the
    whole token, prefix included, into the terminal in steps 2 and 3.
 
 **Keep it private.** With AIRO MCP Server on the role, the token acts as the **workspace owner** across

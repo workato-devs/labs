@@ -1087,8 +1087,14 @@
                   href="https://app.trial.workato.com/users/sign_up_trial?utm_term=sign_in"
                   >sign up for a Workato trial</a
                 >
-                (a Developer Sandbox you authenticate to with
-                <code>--region trial</code> in step 2).
+                (a Developer Sandbox you're soon going to authenticate to).
+              </p>
+              <p>
+                Already have a workspace you share with your team? Use a fresh
+                trial for this anyway. The token you're going to create in the next
+                step can reach
+                every project in the workspace, and the quickstart creates real
+                recipes, endpoints, and API keys.
               </p>
             </div>
             <div class="note note--warn">
@@ -1113,8 +1119,11 @@
           </summary>
           <div class="step-body">
             <p>
-              Your agent and <code>wk</code> both act through one API client
-              token. In Workato:
+              Your agent does all of its work through one API client token: it
+              uses AIRO to build the recipe and the <code>wk</code> CLI for
+              everything else. The client role you create here decides what that
+              token can reach, so it needs access to each part of the flow. In
+              Workato:
             </p>
             <ul>
               <li>
@@ -1130,18 +1139,26 @@
                   <li>
                     Give the role these permissions:
                     <ul>
-                      <li><strong>Admin</strong> → Workspace details</li>
                       <li>
-                        <strong>Projects</strong> → Recipes, Projects &amp;
-                        folders, Connections, and Jobs (optional)
+                        <strong>Admin</strong> → Workspace details, so
+                        <code>wk</code> can sign in to your workspace.
+                      </li>
+                      <li>
+                        <strong>Projects</strong> → Project Assets → Recipes,
+                        Projects &amp; Folders, Connections, and Jobs, so your
+                        agent can create
+                        the project, check your connections, start the recipe,
+                        and read its job logs if a run fails.
                       </li>
                       <li>
                         <strong>Tools</strong> → AIRO MCP tools → AIRO MCP
-                        Server
+                        Server, so your agent can use AIRO to build the recipe.
                       </li>
                       <li>
                         <strong>Tools</strong> → API platform → Collections
-                        &amp; endpoints, and Clients &amp; access profiles
+                        &amp; endpoints, and Clients &amp; access profiles, so
+                        your agent can turn the recipe into a live endpoint and
+                        create the key it calls it with.
                       </li>
                     </ul>
                   </li>
@@ -1171,13 +1188,13 @@
               </li>
               <li>
                 <strong>Copy the token</strong> (it starts with
-                <code>wrkatrial</code>). It's shown only once.
+                <code>wrka</code>). It's shown only once.
                 <a target="_blank" rel="noopener noreferrer"
                   href="https://docs.workato.com/en/workato-api/api-clients.html"
                   >Workato docs →</a
                 >
                 In a moment, you'll drop the entire token (including the
-                <code>wrkatrial-</code> prefix) into the terminal to connect.
+                <code>wrka</code> prefix) into the terminal to connect.
               </li>
             </ul>
             <div class="note note--warn">
@@ -1185,8 +1202,8 @@
               <p>
                 With <strong>AIRO MCP Server</strong> on the role, the token
                 acts as the workspace owner and reaches every project in the
-                environment, whatever the role's other settings. Use a sandbox
-                workspace, and never paste the token into chat or commit it.
+                environment, whatever the role's other settings. Never paste
+                the token into chat or commit it.
                 <a target="_blank" rel="noopener noreferrer" href="https://docs.workato.com/en/airo/mcp.html"
                   >Workato docs →</a
                 >
