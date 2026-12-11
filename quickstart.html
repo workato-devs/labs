@@ -1119,10 +1119,20 @@
           </summary>
           <div class="step-body">
             <p>
-              Your agent does all of its work through one API client token: it
-              uses AIRO to build the recipe and the <code>wk</code> CLI for
-              everything else. The client role you create here decides what that
-              token can reach, so it needs access to each part of the flow. In
+              Your agent does all of its work through one API client token.
+              Using that token, your agent will:
+            </p>
+            <ul>
+              <li>Use AIRO to build the Workato recipe</li>
+              <li>
+                Use the <code>wk</code> CLI for everything AIRO can't do:
+                create the project, start the recipe, expose it as an
+                endpoint, and test it
+              </li>
+            </ul>
+            <p>
+              The client role you create here determines what that token can
+              reach, so we'll need to give it the following permissions. In
               Workato:
             </p>
             <ul>
@@ -1283,17 +1293,17 @@
           </summary>
           <div class="step-body">
             <p>
-              AIRO is separate from the <code>wk</code> CLI: it's an MCP server with
-              a set of Workato-specific tools for building just about anything
-              in Workato. Your agent uses both. It uses AIRO's tools to build
+              Connect AIRO, an MCP server with a set of Workato-specific tools
+              for building just about anything in Workato. Your agent uses
+              AIRO's tools to build
               your Salesforce&nbsp;+&nbsp;Slack automation, and the
               <code>wk</code> CLI for things AIRO can't do, like creating a
               project.
             </p>
             <p>
               Since AIRO is an MCP server, you add it to your agent like any
-              other. First, save your token in an environment variable in your
-              terminal:
+              other. First, save your token (the same <code>wrka</code> token
+              you used in step 2) in an environment variable in your terminal:
             </p>
             <div class="code-wrap">
               <div class="code-block">
@@ -1362,12 +1372,21 @@
             </div>
             <p>
               AIRO builds recipes inside of whatever project you point it at,
-              but it can't create a project, so your agent makes it with the
-              <code>wk</code> CLI first. Once that project exists, your agent
-              can use AIRO to build inside of it. Check that it ran against the
-              profile from step 2
-              (<code>wk auth status</code>). That keeps the project in the right
+              but it can't <em>create</em> a project. Instead, your agent uses
+              the <code>wk</code> CLI to do that. Once that project exists, your
+              agent
+              can use AIRO to build inside of it.
+            </p>
+            <p>
+              Go to Workato and check that there's a new project called
+              <code>quickstart</code> in your workspace. This is your first
+              proof that <code>wk</code> works and is pointed at the right
               workspace.
+            </p>
+            <p>
+              You can check which workspace <code>wk</code> is connected to at
+              any time by running <code>wk auth status</code>. It shows the
+              active profile on your machine and the workspace it points to.
             </p>
           </div>
         </details>
