@@ -64,9 +64,8 @@ the new hire fails: Slack returns `cant_invite_self` and the endpoint answers HT
 | 3 | Connect your agent to AIRO | `claude mcp add …/airo_mcp` (or your agent's MCP config) | you |
 | 4 | Have your agent create a project | `wk folders create` | you → agent |
 | 5 | Create your connections | Workato UI: project → Create → Connection | you |
-| 6 | Prompt your agent — one sentence | your agent | you → agent |
-| 7 | AIRO builds the recipe | AIRO MCP tools | agent |
-| 8 | Start, expose & self-test | `wk recipes start` + `wk api …` + `curl` | agent |
+| 6 | Prompt your agent; AIRO builds the recipe | your agent → AIRO MCP tools | you → agent |
+| 7 | Your agent starts, exposes & tests the recipe | `wk recipes start` + `wk api …` + `curl` | agent |
 | ◉ | Confirm it in Slack | open `#team-welcome` | you |
 | F | Footers — "if your agent gets stuck" + "what to build next" | — | — |
 
@@ -212,8 +211,9 @@ Prompt on the page:
 AIRO can't create projects or folders; the agent does it with `wk`. A top-level `wk folders create`
 makes a **project** (`wk folders list --projects` shows it with a project ID).
 
-Check: the agent ran against the step 2 profile (`wk auth status`), so the project lands in the right
-workspace. (An early run used the wrong profile.)
+Check: open Workato and confirm a new `quickstart` project is in your workspace. This is the first
+proof that `wk` works and points at the right workspace. `wk auth status` shows the active profile and
+its workspace at any time. (An early run used the wrong profile.)
 
 ---
 
@@ -234,7 +234,7 @@ empty, and it asks you to create them.
 
 ---
 
-## Step 6 — Prompt your agent (one sentence)
+## Step 6 — Prompt your agent; AIRO builds the recipe
 
 The verbatim prompt on the page:
 
@@ -242,14 +242,6 @@ The verbatim prompt on the page:
 > finds their title and department, adds them to the #team-welcome Slack channel, and posts a welcome
 > message introducing them to the team. Expose it through an API-endpoint trigger named
 > onboard_new_hire, then deploy it and call the live endpoint to confirm it works end to end."
-
-**AIRO doesn't ask questions.** With exactly one Salesforce and one Slack connection, it picks them
-automatically. Any questions come from the **agent**: typically which email to test with (answer with
-the demo new hire's), and a heads-up that the test posts for real in `#team-welcome`.
-
----
-
-## Step 7 — AIRO builds the recipe
 
 What AIRO built on the verified run (it may vary between runs):
 
@@ -266,9 +258,13 @@ What AIRO built on the verified run (it may vary between runs):
 AIRO builds and validates; it does **not** start, expose, or test the recipe. There's nothing to push:
 the recipe already lives in the workspace.
 
+**AIRO doesn't ask questions.** With exactly one Salesforce and one Slack connection, it picks them
+automatically. Any questions come from the **agent**: typically which email to test with (answer with
+the demo new hire's), and a heads-up that the test posts for real in `#team-welcome`.
+
 ---
 
-## Step 8 — Start, expose & self-test (agent)
+## Step 7 — Your agent starts, exposes & tests the recipe
 
 ```bash
 wk recipes start <recipe-id>     # id from AIRO's build summary, or `wk recipes list`
