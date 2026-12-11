@@ -639,6 +639,68 @@
         font-size: 0.9em;
       }
 
+      /* ─── Optional screenshots inside a step ─── */
+      .shots {
+        margin: 12px 0 4px;
+      }
+      .shots > summary {
+        list-style: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--w-font-heading);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--w-medium-blue);
+      }
+      .shots > summary::-webkit-details-marker {
+        display: none;
+      }
+      .shots > summary .s-chev {
+        font-size: 11px;
+        transition: transform 0.2s;
+      }
+      .shots[open] > summary .s-chev {
+        transform: rotate(90deg);
+      }
+      .shots-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 12px;
+        padding: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.2);
+      }
+      .shots figure {
+        margin: 0;
+      }
+      .shots img {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 664 / 698; /* tallest screenshot; keeps all cards the same size */
+        object-fit: contain;
+        object-position: center;
+        padding: 8px;
+        background: #fff;
+        border-radius: 6px;
+      }
+      .shots figcaption {
+        margin-top: 8px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      @media (max-width: 680px) {
+        .shots-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
       /* ─── Collapsible "stuck" section ─── */
       .stuck {
         margin: 8px 0;
@@ -911,17 +973,76 @@
                 >
                 account, created with your email. Then add your new hire as a
                 user: in <strong>Setup &gt; Users &gt; Users</strong>, click
-                <strong>New User</strong>, enter their name and their email
-                (the same one you invited to Slack), and give them a Title and
-                Department. That way the welcome message has something
-                personalized to say. Salesforce also requires an
-                <strong>Alias</strong>, <strong>Username</strong> (the new
-                hire's email works), <strong>Nickname</strong>,
-                <strong>Role</strong> (any role), <strong>User License</strong>
-                (Salesforce), and <strong>Profile</strong> (for example,
-                Minimum Access - Salesforce). Then click <strong>Save</strong>.
-                Salesforce emails the new hire a link to set their password;
-                open it from their inbox and set one.
+                <strong>New User</strong> and fill in:
+                <details class="shots">
+                  <summary>
+                    <span class="s-chev">▸</span> Show me where to click (3
+                    screenshots)
+                  </summary>
+                  <div class="shots-grid">
+                    <figure>
+                      <img
+                        src="./assets/quickstart/salesforce-1-setup-menu.png"
+                        alt="Salesforce header with the gear icon open, showing the Setup Menu with Setup highlighted"
+                        loading="lazy"
+                      />
+                      <figcaption>
+                        1. Click the gear icon in the top right, then
+                        <strong>Setup</strong>.
+                      </figcaption>
+                    </figure>
+                    <figure>
+                      <img
+                        src="./assets/quickstart/salesforce-2-users-sidebar.png"
+                        alt="Salesforce Setup sidebar under Administration, with Users expanded and the Users item highlighted"
+                        loading="lazy"
+                      />
+                      <figcaption>
+                        2. In the sidebar, under <strong>Administration</strong>,
+                        expand <strong>Users</strong> and click
+                        <strong>Users</strong>.
+                      </figcaption>
+                    </figure>
+                    <figure>
+                      <img
+                        src="./assets/quickstart/salesforce-3-new-user.png"
+                        alt="Salesforce Users list with the New User button highlighted"
+                        loading="lazy"
+                      />
+                      <figcaption>3. Click <strong>New User</strong>.</figcaption>
+                    </figure>
+                  </div>
+                </details>
+                <ul>
+                  <li><strong>First Name:</strong> John</li>
+                  <li><strong>Last Name:</strong> Doe</li>
+                  <li>
+                    <strong>Email:</strong> your new hire's email address (the
+                    same email you invited to Slack)
+                  </li>
+                  <li><strong>Alias:</strong> jdoe</li>
+                  <li>
+                    <strong>Username:</strong> your new hire's email address
+                    (the same email you invited to Slack)
+                  </li>
+                  <li>
+                    <strong>Nickname:</strong> leave the value Salesforce fills
+                    in
+                  </li>
+                  <li><strong>Title:</strong> Support Specialist</li>
+                  <li><strong>Department:</strong> Customer Support</li>
+                  <li>
+                    <strong>Role:</strong> Customer Support, North America
+                  </li>
+                  <li><strong>User License:</strong> Salesforce</li>
+                  <li>
+                    <strong>Profile:</strong> Minimum Access - Salesforce
+                  </li>
+                </ul>
+                Then click <strong>Save</strong>. The Title and Department give
+                the welcome message something personalized to say. Salesforce
+                emails the new hire a link to set their password; open it from
+                their inbox and set one.
               </li>
             </ul>
             <div class="note note--warn">

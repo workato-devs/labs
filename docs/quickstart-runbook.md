@@ -89,11 +89,23 @@ the new hire fails: Slack returns `cant_invite_self` and the endpoint answers HT
 
 **Salesforce** (free Developer Edition, `https://developer.salesforce.com/free-trials`):
 - Create the org with **your** email.
-- Add the new hire as a user: **Setup > Users > Users → New User**. Enter their name and email (the
-  same one invited to Slack), plus **Title** and **Department** (these personalize the message).
-- Required fields on the New User form: Last Name, **Alias**, Email, **Username** (the new hire's email
-  works), **Nickname**, **Role** (any), **User License** (`Salesforce`), **Profile** (e.g.
-  `Minimum Access - Salesforce`). Then **Save**.
+- Add the new hire as a user: **Setup > Users > Users → New User**, and fill in:
+
+  | Field | Value |
+  |---|---|
+  | First Name | `John` |
+  | Last Name | `Doe` |
+  | Email | the new hire's email (the same one invited to Slack) |
+  | Alias | `jdoe` |
+  | Username | the new hire's email (the same one invited to Slack) |
+  | Nickname | leave the value Salesforce fills in |
+  | Title | `Support Specialist` |
+  | Department | `Customer Support` |
+  | Role | `Customer Support, North America` |
+  | User License | `Salesforce` |
+  | Profile | `Minimum Access - Salesforce` |
+
+  Then **Save**. Title and Department personalize the welcome message.
 - Salesforce emails the new hire a link to **set their password**. Open it from their inbox and set one.
 
 **Install `wk` (1.1.0 or later):**
