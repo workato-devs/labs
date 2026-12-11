@@ -130,20 +130,24 @@ left. Run the test while it's active.
 
 ## Step 1 — Create an API client & token (Workato UI)
 
-In **Workspace admin**:
+In Workato:
 
-1. **API clients → Client roles → Create client role.** Rename it (top left) to `quickstart-role`.
-   Permissions:
-   - **Admin** → Workspace details
-   - **Projects** → Recipes, Projects & folders, Connections, Jobs (optional)
-   - **Tools** → AIRO MCP tools → **AIRO MCP Server**; API platform → **Collections & endpoints**,
-     **Clients & access profiles**
-
-   **Save**, then go back to **API clients**.
-2. **API clients → Create API client.** Name `quickstart-client`, role `quickstart-role`, project access
-   **All projects** (the project doesn't exist yet; the agent creates it in step 4). Skip **Allowed IPs**.
-   **Create client**.
-3. **Copy the token.** On a trial it starts with `wrkatrial-`. It's shown once.
+1. **Workspace admin → API clients → Client roles → Add/Create Client role**
+   - In the top left corner, rename the role to `quickstart-role`.
+   - Give the role these permissions:
+     - **Admin** → Workspace details
+     - **Projects** → Recipes, Projects & folders, Connections, and Jobs (optional)
+     - **Tools** → AIRO MCP tools → AIRO MCP Server
+     - **Tools** → API platform → Collections & endpoints, and Clients & access profiles
+   - Click **Save**, then go back to **Workspace admin → API clients**.
+2. **Workspace admin → API clients → Create API client**
+   - **Name:** `quickstart-client`
+   - **Client role:** `quickstart-role`, the role you just created
+   - **Project access:** All projects for now. The agent creates a new project in step 4.
+   - **Allowed IPs:** skip
+   - Click **Create client**.
+3. **Copy the token.** On a trial it starts with `wrkatrial-`. It's shown once. The tester pastes the
+   whole token, prefix included, into the terminal in steps 2 and 3.
 
 **Keep it private.** With AIRO MCP Server on the role, the token acts as the **workspace owner** across
 the whole environment, regardless of the role's other settings (docs.workato.com/en/airo/mcp.html).

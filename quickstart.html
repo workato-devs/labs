@@ -860,7 +860,7 @@
     <!-- ────────── Nav ────────── -->
     <div class="container--wide">
       <nav>
-        <a href="./index.html" class="logo">
+        <a target="_blank" rel="noopener noreferrer" href="./index.html" class="logo">
           <img
             src="./assets/workato-logo-teal.svg"
             alt="Workato Labs"
@@ -868,13 +868,13 @@
           />
         </a>
         <ul class="nav-links">
-          <li><a href="./index.html#install">Install</a></li>
-          <li><a href="./quickstart.html" class="current">Quickstart</a></li>
-          <li><a href="./index.html#toolkit">Toolkit</a></li>
-          <li><a href="./index.html#repos">Repos</a></li>
-          <li><a href="./principles.html">Principles</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="./index.html#install">Install</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="./quickstart.html" class="current">Quickstart</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="./index.html#toolkit">Toolkit</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="./index.html#repos">Repos</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="./principles.html">Principles</a></li>
           <li>
-            <a href="https://github.com/workato-devs/labs/discussions"
+            <a target="_blank" rel="noopener noreferrer" href="https://github.com/workato-devs/labs/discussions"
               >Discuss</a
             >
           </li>
@@ -959,7 +959,7 @@
             <ul>
               <li>
                 <strong>Slack:</strong> a workspace you can test in. Slack has a
-                <a href="https://slack.com/pricing">free plan</a>, and creating
+                <a target="_blank" rel="noopener noreferrer" href="https://slack.com/pricing">free plan</a>, and creating
                 a workspace is easy! Create it with your email. Once you have a
                 workspace, create a public channel called
                 <code>#team-welcome</code>, then invite your new hire's email to
@@ -968,7 +968,7 @@
               </li>
               <li>
                 <strong>Salesforce:</strong> a free
-                <a href="https://developer.salesforce.com/free-trials"
+                <a target="_blank" rel="noopener noreferrer" href="https://developer.salesforce.com/free-trials"
                   >Developer Edition</a
                 >
                 account, created with your email. Then add your new hire as a
@@ -1083,7 +1083,7 @@
               <span class="note-label">No Workato workspace yet?</span>
               <p>
                 Start free:
-                <a
+                <a target="_blank" rel="noopener noreferrer"
                   href="https://app.trial.workato.com/users/sign_up_trial?utm_term=sign_in"
                   >sign up for a Workato trial</a
                 >
@@ -1114,34 +1114,65 @@
           <div class="step-body">
             <p>
               Your agent and <code>wk</code> both act through one API client
-              token. In Workato, go to <strong>Workspace admin</strong>:
+              token. In Workato:
             </p>
             <ul>
               <li>
-                <strong>API clients → Client roles → Create client role.</strong>
-                In the top left corner, rename the role to
-                <code>quickstart-role</code>. Give the role these permissions:
-                <strong>Admin</strong> → Workspace details;
-                <strong>Projects</strong> → Recipes, Projects &amp; folders,
-                Connections, and Jobs (optional);
-                <strong>Tools</strong> → AIRO MCP tools → AIRO MCP Server, plus
-                API platform → Collections &amp; endpoints and Clients &amp;
-                access profiles. Click <strong>Save</strong> and go back to
-                <strong>API clients</strong> in Workspace admin.
+                <strong
+                  >Workspace admin → API clients → Client roles → Add/Create
+                  Client role</strong
+                >
+                <ul>
+                  <li>
+                    In the top left corner, rename the role to
+                    <code>quickstart-role</code>.
+                  </li>
+                  <li>
+                    Give the role these permissions:
+                    <ul>
+                      <li><strong>Admin</strong> → Workspace details</li>
+                      <li>
+                        <strong>Projects</strong> → Recipes, Projects &amp;
+                        folders, Connections, and Jobs (optional)
+                      </li>
+                      <li>
+                        <strong>Tools</strong> → AIRO MCP tools → AIRO MCP
+                        Server
+                      </li>
+                      <li>
+                        <strong>Tools</strong> → API platform → Collections
+                        &amp; endpoints, and Clients &amp; access profiles
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    Click <strong>Save</strong>, then go back to
+                    <strong>Workspace admin → API clients</strong>.
+                  </li>
+                </ul>
               </li>
               <li>
-                <strong>API clients → Create API client.</strong> Name it
-                <code>quickstart-client</code> and assign it
-                <code>quickstart-role</code>, the role you just created. Grant
-                access to <strong>All projects</strong> for now. Your agent will
-                create a new project in step 4. You can skip
-                <strong>Allowed IPs</strong>. Click
-                <strong>Create client</strong>.
+                <strong
+                  >Workspace admin → API clients → Create API client</strong
+                >
+                <ul>
+                  <li><strong>Name:</strong> <code>quickstart-client</code></li>
+                  <li>
+                    <strong>Client role:</strong> <code>quickstart-role</code>,
+                    the role you just created
+                  </li>
+                  <li>
+                    <strong>Project access:</strong> All projects for now. Your
+                    agent will create a new project in step 4.
+                  </li>
+                  <li><strong>Allowed IPs:</strong> skip</li>
+                  <li>Click <strong>Create client</strong>.</li>
+                </ul>
               </li>
               <li>
                 <strong>Copy the token</strong> (it starts with
                 <code>wrkatrial</code>). It's shown only once.
-                <a
+                <a target="_blank" rel="noopener noreferrer"
                   href="https://docs.workato.com/en/workato-api/api-clients.html"
                   >Workato docs →</a
                 >
@@ -1156,7 +1187,7 @@
                 acts as the workspace owner and reaches every project in the
                 environment, whatever the role's other settings. Use a sandbox
                 workspace, and never paste the token into chat or commit it.
-                <a href="https://docs.workato.com/en/airo/mcp.html"
+                <a target="_blank" rel="noopener noreferrer" href="https://docs.workato.com/en/airo/mcp.html"
                   >Workato docs →</a
                 >
               </p>
@@ -1271,7 +1302,7 @@
               Using another agent? Add an MCP server in its config with the same
               URL and an <code>Authorization: Bearer &lt;your-token&gt;</code>
               header.
-              <a href="https://docs.workato.com/en/airo/mcp/connect.html"
+              <a target="_blank" rel="noopener noreferrer" href="https://docs.workato.com/en/airo/mcp/connect.html"
                 >Workato's setup guides</a
               >
               cover Cursor, Codex CLI, Claude Desktop, and more. On a paid
@@ -1657,7 +1688,7 @@
         <div class="footer-bottom">
           <span
             >© 2026 Workato, Inc. ·
-            <a href="./index.html">Workato Labs</a></span
+            <a target="_blank" rel="noopener noreferrer" href="./index.html">Workato Labs</a></span
           >
           <span class="footer-note"
             >Experimental: community feedback welcome, no SLA.</span
