@@ -1046,7 +1046,7 @@
               </li>
             </ul>
             <div class="note note--warn">
-              <span class="note-label">Don't use your own email as the new hire</span>
+              <span class="note-label">Possible snag: the run fails if the new hire uses your email</span>
               <p>
                 You're already in <code>#team-welcome</code>, so Slack refuses
                 to invite you (<code>cant_invite_self</code>) and the run fails.
@@ -1098,7 +1098,7 @@
               </p>
             </div>
             <div class="note note--warn">
-              <span class="note-label">AIRO is a time-limited trial</span>
+              <span class="note-label">Possible snag: AIRO stops working when its trial ends</span>
               <p>
                 On a trial workspace, AIRO is a 30-day free trial. A banner on
                 your Projects page shows how many days you have left, so run
@@ -1208,7 +1208,7 @@
               </li>
             </ul>
             <div class="note note--warn">
-              <span class="note-label">This token can do a lot. Keep it private</span>
+              <span class="note-label">Possible snag: a leaked token exposes your whole workspace</span>
               <p>
                 With <strong>AIRO MCP Server</strong> on the role, the token
                 acts as the workspace owner and reaches every project in the
@@ -1271,7 +1271,7 @@
             </p>
             <div class="note note--warn">
               <span class="note-label"
-                >Login fails with 401 <code>missing_privilege</code>?</span
+                >Possible snag: login fails with 401 <code>missing_privilege</code></span
               >
               <p>
                 Login reads your workspace details, so the client role needs
@@ -1497,122 +1497,108 @@
           </div>
         </details>
 
-        <div class="lane-agent">
-          <!-- 7 — Start + expose + self-test -->
-          <details class="step step--agent">
-            <summary>
-              <span class="step-dot"></span><span class="step-n">7</span>
-              <span class="step-title">Your agent starts, exposes &amp; tests the recipe</span>
-              <span class="step-role">agent, alone</span>
-              <code class="step-cmd">wk recipes start · wk api … · curl</code>
-              <span class="step-chev">▸</span>
-            </summary>
-            <div class="step-body">
-              <p>
-                You don't need to run anything here. Once AIRO finishes, your
-                agent does this on its own, using the <code>wk</code> CLI.
-                Here's what it runs, so you can follow along in your terminal.
-              </p>
-              <div class="code-wrap">
-                <div class="code-block">
-                  <span class="prompt">$ </span
-                  ><span class="cmd">wk recipes start</span>
-                  <span class="string">&lt;recipe-id&gt;</span>
-                  <span class="comment"
-                    ># start the recipe (id from AIRO's build summary, or wk recipes list)</span
-                  >
-                </div>
-              </div>
-              <div class="code-wrap">
-                <div class="code-block">
-                  <span class="comment"># 1. Create a collection: a container for endpoints, with its own base URL. Prints &lt;collection-id&gt;</span><br />
-                  <span class="prompt">$ </span
-                  ><span class="cmd">wk api collections create</span>
-                  <span class="flag">--name</span>
-                  <span class="string">"Onboarding API"</span>
-                  <span class="flag">--json</span><br />
-                  <span class="comment"># 2. Create an endpoint: POST /onboard in that collection, wired to your recipe. Prints &lt;endpoint-id&gt;</span><br />
-                  <span class="prompt">$ </span
-                  ><span class="cmd">wk api endpoints create</span>
-                  <span class="string">endpoint.json</span>
-                  <span class="flag">--collection</span>
-                  <span class="string">&lt;collection-id&gt;</span><br />
-                  <span class="comment"># 3. Turn the endpoint on (new endpoints start inactive)</span><br />
-                  <span class="prompt">$ </span
-                  ><span class="cmd">wk api endpoints enable</span>
-                  <span class="string">&lt;endpoint-id&gt;</span><br />
-                  <span class="comment"># 4. Create a client: the caller allowed to use that collection. Prints &lt;client-id&gt;</span><br />
-                  <span class="prompt">$ </span
-                  ><span class="cmd">wk api clients create</span>
-                  <span class="flag">--name</span>
-                  <span class="string">"Onboarding"</span>
-                  <span class="flag">--collections</span>
-                  <span class="string">&lt;collection-id&gt;</span><br />
-                  <span class="comment"># 5. Create a key: the client's secret for calling the endpoint. Shown once; the agent saves it privately, never in chat</span><br />
-                  <span class="prompt">$ </span
-                  ><span class="cmd">wk api clients keys create</span>
-                  <span class="string">&lt;client-id&gt;</span>
-                  <span class="flag">--name</span>
-                  <span class="string">selftest</span>
-                  <span class="flag">--json</span>
-                </div>
-              </div>
-              <div class="note note--tip">
-                <span class="note-label"
-                  >What's in <code>endpoint.json</code></span
+        <!-- 7 — Start + expose + self-test -->
+        <details class="step step--you">
+          <summary>
+            <span class="step-dot"></span><span class="step-n">7</span>
+            <span class="step-title">Your agent starts, exposes &amp; tests the recipe</span>
+            <span class="step-role">agent, alone</span>
+            <code class="step-cmd">wk recipes start · wk api … · curl</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <p>
+              You don't need to run anything here. Once AIRO finishes, your
+              agent does this on its own, using the <code>wk</code> CLI.
+              Here's what it runs, so you can follow along in your terminal.
+            </p>
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="prompt">$ </span
+                ><span class="cmd">wk recipes start</span>
+                <span class="string">&lt;recipe-id&gt;</span>
+                <span class="comment"
+                  ># start the recipe (id from AIRO's build summary, or wk recipes list)</span
                 >
-                <p>
-                  A four-field file the agent writes: <code>name</code>,
-                  <code>method</code> (<code>POST</code>),
-                  <code>path</code> (e.g. <code>onboard</code>), and
-                  <code>flow_id</code> (your recipe's ID).
-                </p>
-              </div>
-              <div class="note note--warn">
-                <span class="note-label"
-                  ><code>wk api clients create</code> returns 401
-                  <code>missing_privilege</code>?</span
-                >
-                <p>
-                  The client role needs <strong>Tools → API platform →
-                  Clients &amp; access profiles</strong>. Add it in step 1 and
-                  let your agent retry.
-                </p>
-              </div>
-              <p>
-                Then the agent calls the live endpoint and reads the result:
-              </p>
-              <div class="code-wrap">
-                <div class="code-block">
-                  <span class="prompt">$ </span><span class="cmd">curl</span>
-                  <span class="flag">-X</span> POST
-                  <span class="string"
-                    >https://apim.trial.workato.com/&lt;handle&gt;/&lt;collection&gt;/onboard</span
-                  >
-                  \<br />
-                  &nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">-H</span>
-                  <span class="string">"API-TOKEN: &lt;key&gt;"</span>
-                  <span class="flag">-H</span>
-                  <span class="string">"Content-Type: application/json"</span>
-                  \<br />
-                  &nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">-d</span>
-                  <span class="string">'{"email":"newhire@example.com"}'</span
-                  ><br />
-                  <span class="comment"
-                    ># → the recipe's JSON response, confirming the new hire was
-                    added and welcomed</span
-                  >
-                </div>
               </div>
             </div>
-          </details>
-        </div>
-        <!-- /lane-agent -->
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="comment"># 1. Create a collection: a container for endpoints, with its own base URL. Prints &lt;collection-id&gt;</span><br />
+                <span class="prompt">$ </span
+                ><span class="cmd">wk api collections create</span>
+                <span class="flag">--name</span>
+                <span class="string">"Onboarding API"</span>
+                <span class="flag">--json</span><br />
+                <span class="comment"># 2. Create an endpoint: POST /onboard in that collection, wired to your recipe. Prints &lt;endpoint-id&gt;</span><br />
+                <span class="prompt">$ </span
+                ><span class="cmd">wk api endpoints create</span>
+                <span class="string">endpoint.json</span>
+                <span class="flag">--collection</span>
+                <span class="string">&lt;collection-id&gt;</span><br />
+                <span class="comment"># 3. Turn the endpoint on (new endpoints start inactive)</span><br />
+                <span class="prompt">$ </span
+                ><span class="cmd">wk api endpoints enable</span>
+                <span class="string">&lt;endpoint-id&gt;</span><br />
+                <span class="comment"># 4. Create a client: the caller allowed to use that collection. Prints &lt;client-id&gt;</span><br />
+                <span class="prompt">$ </span
+                ><span class="cmd">wk api clients create</span>
+                <span class="flag">--name</span>
+                <span class="string">"Onboarding"</span>
+                <span class="flag">--collections</span>
+                <span class="string">&lt;collection-id&gt;</span><br />
+                <span class="comment"># 5. Create a key: the client's secret for calling the endpoint. Shown once; the agent saves it privately, never in chat</span><br />
+                <span class="prompt">$ </span
+                ><span class="cmd">wk api clients keys create</span>
+                <span class="string">&lt;client-id&gt;</span>
+                <span class="flag">--name</span>
+                <span class="string">selftest</span>
+                <span class="flag">--json</span>
+              </div>
+            </div>
+            <div class="note note--warn">
+              <span class="note-label"
+                >Possible snag: <code>wk api clients create</code> returns 401
+                <code>missing_privilege</code></span
+              >
+              <p>
+                The client role needs <strong>Tools → API platform →
+                Clients &amp; access profiles</strong>. Add it in step 1 and
+                let your agent retry.
+              </p>
+            </div>
+            <p>
+              Then the agent calls the live endpoint and reads the result:
+            </p>
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="prompt">$ </span><span class="cmd">curl</span>
+                <span class="flag">-X</span> POST
+                <span class="string"
+                  >https://apim.trial.workato.com/&lt;handle&gt;/&lt;collection&gt;/onboard</span
+                >
+                \<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">-H</span>
+                <span class="string">"API-TOKEN: &lt;key&gt;"</span>
+                <span class="flag">-H</span>
+                <span class="string">"Content-Type: application/json"</span>
+                \<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">-d</span>
+                <span class="string">'{"email":"newhire@example.com"}'</span
+                ><br />
+                <span class="comment"
+                  ># → the recipe's JSON response, confirming the new hire was
+                  added and welcomed</span
+                >
+              </div>
+            </div>
+          </div>
+        </details>
 
         <!-- your move — Confirm in Slack -->
         <details class="step step--move">
           <summary>
-            <span class="step-dot"></span><span class="step-n">◉</span>
+            <span class="step-n">◉</span>
             <span class="step-title">Confirm it in Slack</span>
             <span class="step-role">your move</span>
             <code class="step-cmd">open #team-welcome</code>
@@ -1627,49 +1613,13 @@
               Salesforce&nbsp;+&nbsp;Slack orchestration you built, running on
               one real call.
             </p>
-          </div>
-        </details>
-
-        <!-- The payoff — always visible -->
-        <div class="win">
-          <span class="win-label">What success looks like</span>
-          <p>
-            Your agent might take a different path each run, but a successful
-            one ends the same way: it calls
-            <strong>onboard_new_hire</strong> over HTTP, gets a successful
-            response back, and the demo new hire appears in
-            <code>#team-welcome</code>. That's a real governed call against the
-            deployed endpoint. See it, and the Salesforce&nbsp;+&nbsp;Slack
-            orchestration you built is working.
-          </p>
-        </div>
-      </section>
-    </div>
-
-    <div class="teal-rule"></div>
-
-    <!-- ────────── If your agent gets stuck (collapsible) ────────── -->
-    <div class="container">
-      <section class="next">
-        <details class="stuck">
-          <summary>
-            <span class="s-chev">▸</span>
-            If your agent gets stuck
-            <span class="s-count">· 1 redirect</span>
-          </summary>
-          <div class="stuck-body">
-            <p style="color: rgba(255, 255, 255, 0.72); margin-bottom: 16px">
-              The loop is forgiving: when the agent wanders, one line of
-              redirection puts it back. Here's the snag we've seen so far:
-            </p>
-
             <div class="note note--warn">
               <span class="note-label"
-                >The welcome message shows <code>&lt;@U…&gt;</code> instead of the
-                new hire's name</span
+                >Possible snag: the welcome message shows <code>&lt;@U…&gt;</code>
+                instead of the new hire's name</span
               >
               <p>
-                Redirect:
+                Tell your agent:
                 <em
                   >"The Slack message shows the raw user ID instead of their
                   name. Use the new hire's name from Salesforce in the welcome
@@ -1677,6 +1627,18 @@
                 >
                 Then call the endpoint again with a fresh new hire, or remove
                 the current one from <code>#team-welcome</code> first.
+              </p>
+            </div>
+            <div class="win">
+              <span class="win-label">What success looks like</span>
+              <p>
+                Your agent might take a different path each run, but a successful
+                one ends the same way: it calls
+                <strong>onboard_new_hire</strong> over HTTP, gets a successful
+                response back, and the demo new hire appears in
+                <code>#team-welcome</code>. That's a real governed call against the
+                deployed endpoint. See it, and the Salesforce&nbsp;+&nbsp;Slack
+                orchestration you built is working.
               </p>
             </div>
           </div>
