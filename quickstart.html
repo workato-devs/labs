@@ -1222,6 +1222,10 @@
             <span class="step-chev">▸</span>
           </summary>
           <div class="step-body">
+            <p>
+              This step connects the <code>wk</code> CLI on your computer to
+              your Workato account, using the token from step 1.
+            </p>
             <div class="code-wrap">
               <div class="code-block">
                 <span class="prompt">$ </span
@@ -1229,7 +1233,9 @@
                 <span class="flag">--region</span>
                 <span class="string">trial</span><br />
                 <span class="comment"># then, at the prompts:</span><br />
-                <span class="comment"># API token: paste your wrk… token</span
+                <span class="comment"
+                  ># API token: paste your wrk… token (the token is hidden when
+                  you paste it in)</span
                 ><br />
                 <span class="comment"
                   ># Environment: name it yourself (e.g. dev)</span
@@ -1277,8 +1283,7 @@
           </summary>
           <div class="step-body">
             <p>
-              In step 2 you connected the <code>wk</code> CLI on your computer to
-              your Workato account. AIRO is a separate piece: an MCP server with
+              AIRO is separate from the <code>wk</code> CLI: it's an MCP server with
               a set of Workato-specific tools for building just about anything
               in Workato. Your agent uses both. It uses AIRO's tools to build
               your Salesforce&nbsp;+&nbsp;Slack automation, and the
