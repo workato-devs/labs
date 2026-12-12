@@ -67,7 +67,7 @@ the new hire fails: Slack returns `cant_invite_self` and the endpoint answers HT
 | 6 | Prompt your agent; AIRO builds the recipe | your agent → AIRO MCP tools | you → agent |
 | 7 | Your agent starts, exposes & tests the recipe | `wk recipes start` + `wk api …` + `curl` | agent |
 | ◉ | Confirm it in Slack | open `#team-welcome` | you |
-| F | Footers — "if your agent gets stuck" + "what to build next" | — | — |
+| F | Footer — "what to build next" | — | — |
 
 ---
 
@@ -129,15 +129,22 @@ left. Run the test while it's active.
 
 ## Step 1 — Create an API client & token (Workato UI)
 
-In Workato:
+The agent does all of its work through one API client token. Using that token, it will:
+- Use AIRO to build the Workato recipe
+- Use the `wk` CLI for everything AIRO can't do: create the project, start the recipe, expose it as an
+  endpoint, and test it
+
+The client role decides what that token can reach, so it needs the permissions below. In Workato:
 
 1. **Workspace admin → API clients → Client roles → Add/Create Client role**
    - In the top left corner, rename the role to `quickstart-role`.
    - Give the role these permissions:
-     - **Admin** → Workspace details
-     - **Projects** → Project Assets → Recipes, Projects & Folders, Connections, and Jobs
-     - **Tools** → AIRO MCP tools → AIRO MCP Server
-     - **Tools** → API platform → Collections & endpoints, and Clients & access profiles
+     - **Admin** → Workspace details, so `wk` can sign in to the workspace
+     - **Projects** → Project Assets → Recipes, Projects & Folders, Connections, and Jobs, so the agent
+       can create the project, check connections, start the recipe, and read job logs if a run fails
+     - **Tools** → AIRO MCP tools → AIRO MCP Server, so the agent can use AIRO to build the recipe
+     - **Tools** → API platform → Collections & endpoints, and Clients & access profiles, so the agent
+       can turn the recipe into a live endpoint and create the key it calls it with
    - Click **Save**, then go back to **Workspace admin → API clients**.
 2. **Workspace admin → API clients → Create API client**
    - **Name:** `quickstart-client`
@@ -156,10 +163,13 @@ Never paste it into chat or commit it.
 
 ## Step 2 — Authenticate `wk`
 
+This connects the `wk` CLI on the tester's computer to their Workato account, using the token from
+step 1.
+
 ```bash
 wk auth login --region trial
 # prompts, in order:
-#   API token:      paste the full wrkatrial-… token
+#   API token:      paste the full wrka… token (hidden as you paste: the cursor doesn't move)
 #   Environment:    name it yourself (e.g. dev)
 #   Profile name [trial-<workspace>-<env>]:   Enter to accept, or type your own
 
@@ -177,8 +187,10 @@ What you might see:
 
 ## Step 3 — Connect your agent to AIRO
 
-`wk` (step 2) and AIRO are separate: `wk` is the CLI, AIRO is an MCP server with Workato build tools.
-The agent uses both.
+Connect AIRO, an MCP server with Workato build tools. The agent uses AIRO to build the recipe and the
+`wk` CLI (step 2) for what AIRO can't do, like creating a project.
+
+Save the token in an environment variable first. It's the same `wrka` token used in step 2.
 
 ```bash
 export WORKATO_API_TOKEN="<your-token>"
@@ -266,18 +278,26 @@ the demo new hire's), and a heads-up that the test posts for real in `#team-welc
 
 ## Step 7 — Your agent starts, exposes & tests the recipe
 
-```bash
-wk recipes start <recipe-id>     # id from AIRO's build summary, or `wk recipes list`
+The tester runs nothing here. Once AIRO finishes, the agent does this on its own with `wk`, from the
+step 6 prompt.
 
-wk api collections create --name "Onboarding API" --json     # prints the collection's base URL
-wk api endpoints create endpoint.json --collection <id>      # bind POST /onboard → the recipe
+```bash
+wk recipes start <recipe-id>     # start the recipe (id from AIRO's build summary, or `wk recipes list`)
+
+# 1. Create a collection: a container for endpoints, with its own base URL. Prints <collection-id>
+wk api collections create --name "Onboarding API" --json
+# 2. Create an endpoint: POST /onboard in that collection, wired to the recipe. Prints <endpoint-id>
+wk api endpoints create endpoint.json --collection <collection-id>
+# 3. Turn the endpoint on (new endpoints start inactive)
 wk api endpoints enable <endpoint-id>
-wk api clients create --name "Onboarding" --collections <id>
-wk api clients keys create <client-id> --name selftest --json  # ← auth token, shown once
+# 4. Create a client: the caller allowed to use that collection. Prints <client-id>
+wk api clients create --name "Onboarding" --collections <collection-id>
+# 5. Create a key: the client's secret for calling the endpoint. Shown once; saved privately, never in chat
+wk api clients keys create <client-id> --name selftest --json
 ```
 
 `endpoint.json` = four fields the agent writes: `name`, `method` (`POST`), `path` (e.g. `onboard`),
-`flow_id` (the recipe's ID). The agent should save the key privately, not print it in chat.
+`flow_id` (the recipe's ID). Not shown on the page; here for debugging.
 
 The self-test:
 
@@ -310,28 +330,27 @@ What you might see:
 ## ◉ Confirm it in Slack
 
 Open `#team-welcome`: the new hire was added, and a welcome message names them with their title and
-department. The message shows their **name**, not a raw `<@U…>` ID (see Footer A).
+department.
 
----
+Possible snag (on the page in this step):
+- **The welcome message shows `<@U…>` instead of the new hire's name** → tell the agent: *"The Slack
+  message shows the raw user ID instead of their name. Use the new hire's name from Salesforce in the
+  welcome message."* Then call the endpoint again with a fresh new hire, or remove the current one from
+  `#team-welcome` first.
 
-## Footer A — If your agent gets stuck (tested redirects)
+**What success looks like** (the box at the bottom of this step): the agent calls `onboard_new_hire`
+over HTTP, gets a successful response, and the new hire appears in `#team-welcome`.
 
-One redirect on the page, seen on an AIRO run:
-
-1. **The welcome message shows `<@U…>` instead of the new hire's name** → *"The Slack message shows the
-   raw user ID instead of their name. Use the new hire's name from Salesforce in the welcome message."*
-   Then call the endpoint again with a fresh new hire, or remove the current one from `#team-welcome`
-   first.
-
+The page no longer has an "If your agent gets stuck" section; the one redirect above lives in this step.
 The five skills-era redirects (callable recipe/genie skill instead of an endpoint; Salesforce
 `MALFORMED_QUERY` from reserved keys in `extended_input_schema`; `invite_user_to_conversation` + channel
-ID; Slack `body` wrapper; `wk auth login --region`) were **removed** after checking the AIRO-built recipe
-and the `wk` 1.1.0 source: AIRO got each of those right unprompted, and `wk` 1.1.0 fixed the region
-issue. They're in git history. **Add new redirects as test runs turn up snags.**
+ID; Slack `body` wrapper; `wk auth login --region`) were removed after checking the AIRO-built recipe
+and the `wk` 1.1.0 source: AIRO got each right unprompted, and `wk` 1.1.0 fixed the region issue.
+They're in git history. **Add new snags to the matching step as test runs turn them up.**
 
 ---
 
-## Footer B — What to build next
+## Footer — What to build next
 
 The section is intentionally empty on the page for now. The old cards pointed at connector skills, which
 Path 1 doesn't use. Content to be decided.
