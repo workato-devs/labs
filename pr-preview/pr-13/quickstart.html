@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quickstart | Workato Labs</title>
+    <meta
+      name="description"
+      content="From one sentence of intent to a deployed, proven onboard_new_hire endpoint: the Workato Labs build loop, end to end."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400;0,600;0,700&family=Inter:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&family=Inconsolata:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --w-hero-teal: #67eadd;
+        --w-dark-teal: #21dbc8;
+        --w-dark-blue: #083763;
+        --w-darkest-blue: #042a4e;
+        --w-royal-blue: #1d60ca;
+        --w-medium-blue: #69d2ff;
+        --w-dewy-purple: #c3a9ff;
+        --w-icecream: #fc9867;
+        --w-lavender: #ef80e3;
+        --w-lime: #abdc03;
+        --w-gradient: linear-gradient(
+          90deg,
+          var(--w-hero-teal),
+          var(--w-royal-blue) 45%,
+          var(--w-dewy-purple) 72%,
+          #ef80e3
+        );
+        --w-font-display: "Besley", Georgia, serif;
+        --w-font-heading: "Inter", -apple-system, "Segoe UI", sans-serif;
+        --w-font-body: "Nunito Sans", system-ui, sans-serif;
+        --w-font-mono: "Inconsolata", ui-monospace, Menlo, monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--w-dark-blue);
+        color: #fff;
+        font-family: var(--w-font-body);
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      .atmosphere {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(
+            60% 50% at 80% 4%,
+            rgba(103, 234, 221, 0.08) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            55% 45% at 8% 36%,
+            rgba(29, 96, 202, 0.16) 0%,
+            transparent 65%
+          ),
+          var(--w-dark-blue);
+      }
+
+      .container {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      .container--wide {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+
+      .teal-rule {
+        width: 100%;
+        height: 2px;
+        background: var(--w-gradient);
+        opacity: 0.85;
+      }
+
+      /* ─── Nav ─── */
+      nav {
+        padding: 28px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      nav .logo {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        text-decoration: none;
+      }
+      nav .logo .labs-logo {
+        height: 34px;
+        width: auto;
+        display: block;
+      }
+      nav .nav-links {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+      }
+      nav .nav-links a {
+        font-family: var(--w-font-heading);
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      nav .nav-links a:hover,
+      nav .nav-links a.current {
+        color: var(--w-hero-teal);
+      }
+
+      /* ─── Hero ─── */
+      .qs-hero {
+        padding: 64px 0 28px;
+      }
+      .kicker {
+        font-family: var(--w-font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--w-hero-teal);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      .kicker::before {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: var(--w-hero-teal);
+        opacity: 0.6;
+      }
+      .qs-hero h1 {
+        font-family: var(--w-font-display);
+        font-size: clamp(38px, 6.4vw, 64px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        margin-bottom: 24px;
+      }
+      .qs-hero h1 em {
+        font-style: italic;
+        font-weight: 600;
+        color: var(--w-hero-teal);
+      }
+      .qs-hero .lead {
+        font-size: clamp(17px, 2.1vw, 20px);
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.82);
+        max-width: 680px;
+      }
+      .qs-hero .lead strong {
+        color: var(--w-icecream);
+        font-weight: 600;
+      }
+      .qs-hero .lead code {
+        font-family: var(--w-font-mono);
+        font-size: 0.9em;
+        color: var(--w-hero-teal);
+      }
+
+      /* "your agent" portability note */
+      .portability {
+        margin-top: 24px;
+        padding: 13px 18px;
+        border: 1px solid rgba(103, 234, 221, 0.22);
+        border-radius: 10px;
+        background: rgba(103, 234, 221, 0.04);
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.55;
+      }
+      .portability strong {
+        color: var(--w-hero-teal);
+        font-weight: 600;
+      }
+
+      /* ─── Flow: compact, collapsible, two-lane ─── */
+      .flow {
+        padding: 12px 0 28px;
+      }
+
+      .flow-tools {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 16px;
+        margin-top: 16px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .flow-legend {
+        display: flex;
+        gap: 18px;
+        font-family: var(--w-font-mono);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.5);
+        flex-wrap: wrap;
+      }
+      .flow-legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .flow-legend i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .lg-you {
+        background: var(--w-hero-teal);
+      }
+      .lg-agent {
+        background: var(--w-dewy-purple);
+      }
+      .lg-move {
+        background: var(--w-lavender);
+      }
+      .expand-all {
+        font-family: var(--w-font-mono);
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 6px;
+        padding: 5px 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+        flex-shrink: 0;
+      }
+      .expand-all:hover {
+        color: var(--w-hero-teal);
+        border-color: rgba(103, 234, 221, 0.4);
+      }
+
+      /* phase header */
+      .phase {
+        font-family: var(--w-font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.45);
+        margin: 26px 0 8px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .phase::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .phase--agent {
+        color: var(--w-dewy-purple);
+      }
+      .phase--agent::after {
+        background: rgba(195, 169, 255, 0.2);
+      }
+
+      /* a step = <details> row */
+      .step {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        margin: 7px 0;
+        background: rgba(255, 255, 255, 0.02);
+        overflow: hidden;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .step[open] {
+        border-color: rgba(103, 234, 221, 0.22);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .step > summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 13px 16px;
+      }
+      .step > summary::-webkit-details-marker {
+        display: none;
+      }
+      .step > summary:hover {
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .step-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .step-n {
+        font-family: var(--w-font-mono);
+        font-size: 13px;
+        font-weight: 700;
+        min-width: 16px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+      .step-title {
+        font-family: var(--w-font-heading);
+        font-size: 15px;
+        font-weight: 600;
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .step-role {
+        font-family: var(--w-font-mono);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 4px;
+        flex-shrink: 0;
+      }
+      .step-cmd {
+        font-family: var(--w-font-mono);
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.42);
+        margin-left: auto;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+        padding-left: 12px;
+      }
+      .step-chev {
+        flex-shrink: 0;
+        color: rgba(255, 255, 255, 0.35);
+        transition: transform 0.2s;
+        font-size: 11px;
+      }
+      .step[open] .step-chev {
+        transform: rotate(90deg);
+      }
+      .step-body {
+        padding: 2px 18px 18px;
+      }
+      .step-body > *:first-child {
+        margin-top: 6px;
+      }
+
+      /* role color coding */
+      .step--you .step-dot {
+        background: var(--w-hero-teal);
+      }
+      .step--you .step-n {
+        color: var(--w-hero-teal);
+      }
+      .step--you .step-role {
+        color: var(--w-hero-teal);
+        background: rgba(103, 234, 221, 0.12);
+      }
+      .step--agent .step-dot {
+        background: var(--w-dewy-purple);
+      }
+      .step--agent .step-n {
+        color: var(--w-dewy-purple);
+      }
+      .step--agent .step-role {
+        color: var(--w-dewy-purple);
+        background: rgba(195, 169, 255, 0.14);
+      }
+      .step--move {
+        background: rgba(239, 128, 227, 0.06);
+        border-color: rgba(239, 128, 227, 0.32);
+        border-left-width: 3px;
+        border-left-color: var(--w-lavender);
+      }
+      .step--move[open] {
+        background: rgba(239, 128, 227, 0.09);
+        border-color: rgba(239, 128, 227, 0.44);
+        border-left-color: var(--w-lavender);
+      }
+      .step--move .step-dot {
+        background: var(--w-lavender);
+      }
+      .step--move .step-n {
+        color: var(--w-lavender);
+      }
+      .step--move .step-role {
+        color: var(--w-lavender);
+        background: rgba(239, 128, 227, 0.16);
+      }
+
+      /* agent lane — indented, dashed rail = "behind the scenes" */
+      .lane-agent {
+        margin-left: 20px;
+        padding-left: 20px;
+        border-left: 2px dashed rgba(195, 169, 255, 0.3);
+      }
+
+      .flow a {
+        color: var(--w-hero-teal);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(103, 234, 221, 0.45);
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .flow a:hover {
+        color: #fff;
+        border-color: var(--w-hero-teal);
+      }
+
+      /* step body text */
+      .step-body p {
+        color: rgba(255, 255, 255, 0.74);
+        font-size: 15px;
+        line-height: 1.65;
+        margin: 12px 0;
+      }
+      .step-body p code,
+      .step-body li code {
+        font-family: var(--w-font-mono);
+        font-size: 0.88em;
+        color: var(--w-medium-blue);
+        background: rgba(105, 210, 255, 0.1);
+        padding: 1px 6px;
+        border-radius: 4px;
+      }
+      .step-body ul {
+        margin: 12px 0 12px 4px;
+        padding-left: 20px;
+        color: rgba(255, 255, 255, 0.74);
+      }
+      .step-body li {
+        margin: 6px 0;
+        line-height: 1.55;
+      }
+
+      /* ─── Code blocks + copy ─── */
+      .code-wrap {
+        position: relative;
+        margin: 14px 0;
+      }
+      .code-block {
+        background: rgba(0, 0, 0, 0.32);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 9px;
+        padding: 15px 18px;
+        font-family: var(--w-font-mono);
+        font-size: 13px;
+        color: var(--w-hero-teal);
+        overflow-x: auto;
+        line-height: 1.8;
+      }
+      .code-block .prompt {
+        color: rgba(255, 255, 255, 0.3);
+        user-select: none;
+      }
+      .code-block .cmd {
+        color: #fff;
+      }
+      .code-block .flag {
+        color: var(--w-medium-blue);
+      }
+      .code-block .string {
+        color: var(--w-lime);
+      }
+      .code-block .comment {
+        color: rgba(255, 255, 255, 0.34);
+      }
+      .copy-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 9px;
+        font-family: var(--w-font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.55);
+        background: rgba(8, 55, 99, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        cursor: pointer;
+        opacity: 0;
+        transition:
+          opacity 0.18s,
+          color 0.18s,
+          border-color 0.18s;
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+      }
+      .code-wrap:hover .copy-btn,
+      .copy-btn:focus-visible {
+        opacity: 1;
+      }
+      .copy-btn:hover {
+        color: var(--w-hero-teal);
+        border-color: rgba(103, 234, 221, 0.4);
+      }
+      .copy-btn.copied {
+        color: var(--w-lime);
+        border-color: rgba(171, 220, 3, 0.45);
+        opacity: 1;
+      }
+      .copy-btn svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+      @media (hover: none) {
+        .copy-btn {
+          opacity: 1;
+        }
+      }
+
+      /* ─── Callouts ─── */
+      .note {
+        border-left: 3px solid;
+        border-radius: 0 8px 8px 0;
+        padding: 12px 16px;
+        margin: 14px 0;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .note .note-label {
+        font-family: var(--w-font-mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .note p {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .note code {
+        font-family: var(--w-font-mono);
+        font-size: 0.9em;
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      .note--tip {
+        border-color: var(--w-hero-teal);
+        background: rgba(103, 234, 221, 0.06);
+      }
+      .note--tip .note-label {
+        color: var(--w-hero-teal);
+      }
+      .note--tip code {
+        color: var(--w-hero-teal);
+        background: rgba(103, 234, 221, 0.12);
+      }
+      .note--warn {
+        border-color: var(--w-icecream);
+        background: rgba(252, 152, 103, 0.07);
+      }
+      .note--warn .note-label {
+        color: var(--w-icecream);
+      }
+      .note--warn code {
+        color: var(--w-icecream);
+        background: rgba(252, 152, 103, 0.12);
+      }
+      .note--gate {
+        border-color: var(--w-medium-blue);
+        background: rgba(105, 210, 255, 0.06);
+      }
+      .note--gate .note-label {
+        color: var(--w-medium-blue);
+      }
+      .note--gate code {
+        color: var(--w-medium-blue);
+        background: rgba(105, 210, 255, 0.12);
+      }
+
+      /* the win banner — the payoff, always visible */
+      .win {
+        margin: 24px 0 4px;
+        padding: 20px 24px;
+        border-radius: 12px;
+        background: linear-gradient(
+          120deg,
+          rgba(103, 234, 221, 0.12),
+          rgba(195, 169, 255, 0.09)
+        );
+        border: 1px solid rgba(103, 234, 221, 0.32);
+      }
+      .win .win-label {
+        font-family: var(--w-font-mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--w-hero-teal);
+        display: block;
+        margin-bottom: 6px;
+      }
+      .win p {
+        color: rgba(255, 255, 255, 0.92);
+        font-size: 16px;
+        margin: 0;
+        line-height: 1.55;
+      }
+      .win strong {
+        color: #fff;
+      }
+      .win code {
+        font-family: var(--w-font-mono);
+        color: var(--w-lime);
+        font-size: 0.9em;
+      }
+
+      /* ─── Optional screenshots inside a step ─── */
+      .shots {
+        margin: 12px 0 4px;
+      }
+      .shots > summary {
+        list-style: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--w-font-heading);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--w-medium-blue);
+      }
+      .shots > summary::-webkit-details-marker {
+        display: none;
+      }
+      .shots > summary .s-chev {
+        font-size: 11px;
+        transition: transform 0.2s;
+      }
+      .shots[open] > summary .s-chev {
+        transform: rotate(90deg);
+      }
+      .shots-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 12px;
+        padding: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.2);
+      }
+      .shots figure {
+        margin: 0;
+      }
+      .shots img {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 664 / 698; /* tallest screenshot; keeps all cards the same size */
+        object-fit: contain;
+        object-position: center;
+        padding: 8px;
+        background: #fff;
+        border-radius: 6px;
+      }
+      .shots figcaption {
+        margin-top: 8px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      @media (max-width: 680px) {
+        .shots-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ─── Collapsible "stuck" section ─── */
+      .stuck {
+        margin: 8px 0;
+      }
+      .stuck > summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--w-font-heading);
+        font-weight: 600;
+        font-size: clamp(20px, 2.6vw, 26px);
+        color: #fff;
+      }
+      .stuck > summary::-webkit-details-marker {
+        display: none;
+      }
+      .stuck > summary .s-chev {
+        color: var(--w-icecream);
+        font-size: 14px;
+        transition: transform 0.2s;
+      }
+      .stuck[open] > summary .s-chev {
+        transform: rotate(90deg);
+      }
+      .stuck > summary .s-count {
+        font-family: var(--w-font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.4);
+        letter-spacing: 0.04em;
+      }
+      .stuck-body {
+        padding-top: 16px;
+      }
+      .stuck-body .note em {
+        color: #fff;
+        font-style: normal;
+        font-weight: 600;
+      }
+      .stuck-body a {
+        color: var(--w-hero-teal);
+      }
+
+      /* ─── Footer: what to build next ─── */
+      .next {
+        padding: 48px 0;
+      }
+      .next h2 {
+        font-family: var(--w-font-heading);
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      .next p {
+        color: rgba(255, 255, 255, 0.72);
+        margin-bottom: 24px;
+        max-width: 640px;
+      }
+      .next-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .next-card {
+        display: block;
+        padding: 18px 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 11px;
+        text-decoration: none;
+        color: #fff;
+        transition: all 0.2s;
+      }
+      .next-card:hover {
+        border-color: rgba(103, 234, 221, 0.3);
+        background: rgba(103, 234, 221, 0.04);
+        transform: translateY(-2px);
+      }
+      .next-card .nc-title {
+        font-family: var(--w-font-heading);
+        font-size: 15.5px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .next-card .nc-desc {
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.5;
+      }
+      .next-card.soon .nc-title::after {
+        content: "soon";
+        font-family: var(--w-font-mono);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--w-icecream);
+        border: 1px solid rgba(252, 152, 103, 0.4);
+        border-radius: 4px;
+        padding: 1px 6px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+
+      footer {
+        padding: 48px 0 40px;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.3);
+      }
+      .footer-bottom .footer-note {
+        font-family: var(--w-font-mono);
+        font-size: 12px;
+      }
+      .footer-bottom a {
+        color: rgba(255, 255, 255, 0.5);
+        text-decoration: none;
+      }
+      .footer-bottom a:hover {
+        color: var(--w-hero-teal);
+      }
+
+      @media (max-width: 680px) {
+        nav .nav-links {
+          display: none;
+        }
+        .next-grid {
+          grid-template-columns: 1fr;
+        }
+        .step-cmd {
+          display: none;
+        }
+        .step-title {
+          white-space: normal;
+        }
+        .lane-agent {
+          margin-left: 8px;
+          padding-left: 12px;
+        }
+        .qs-hero {
+          padding: 48px 0 24px;
+        }
+      }
+    </style>
+  
+  </head>
+  <body>
+    <div class="atmosphere"></div>
+
+    <!-- ────────── Nav ────────── -->
+    <div class="container--wide">
+      <nav>
+        <a target="_blank" rel="noopener noreferrer" href="./index.html" class="logo">
+          <img
+            src="./assets/workato-logo-teal.svg"
+            alt="Workato Labs"
+            class="labs-logo"
+          />
+        </a>
+        <ul class="nav-links">
+          <li><a target="_blank" rel="noopener noreferrer" href="./index.html#install">Install</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="./quickstart.html" class="current">Quickstart</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="./index.html#toolkit">Toolkit</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="./index.html#repos">Repos</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="./principles.html">Principles</a></li>
+          <li>
+            <a target="_blank" rel="noopener noreferrer" href="https://github.com/workato-devs/labs/discussions"
+              >Discuss</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="teal-rule"></div>
+
+    <!-- ────────── Hero ────────── -->
+    <div class="container">
+      <header class="qs-hero">
+        <span class="kicker">Quickstart</span>
+        <h1>One prompt in.<br />One <em>proven automation</em> out.</h1>
+        <p class="lead">
+          You set up access and hand off one sentence. Your agent has
+          <strong>AIRO</strong>, Workato's AI automation engineer, build the
+          recipe, then uses the <code>wk</code> CLI to start it, expose it as
+          the live <code>onboard_new_hire</code> endpoint, and call it to prove
+          it works.
+          <strong
+            >You watch as much as you want and step in at the
+            checkpoints.</strong
+          >
+          Anyone can wrap one API as a tool; composing a governed
+          Salesforce&nbsp;+&nbsp;Slack orchestration into one agent-callable
+          tool is what only Workato makes possible.
+        </p>
+        <div class="note note--tip">
+          <span class="note-label">What you're building</span>
+          <p>
+            An onboarding automation. Given a new hire's email, it finds
+            their <code>User</code> record in Salesforce, including their
+            title and department, adds them to the
+            <code>#team-welcome</code> Slack channel, and posts a message
+            welcoming them to the team. It's exposed as a live API endpoint
+            called <code>onboard_new_hire</code>, which your agent calls at
+            the end to prove the whole thing works.
+          </p>
+        </div>
+      </header>
+    </div>
+
+    <!-- ────────── The flow ────────── -->
+    <div class="container">
+      <section class="flow">
+        <div class="phase">Step by step</div>
+
+        <div class="portability">
+          These examples use one agent for concreteness, but the toolkit is
+          <strong>open by design</strong>: no vendor-specific commands, nothing
+          tied to one agent. Use it with Claude, Cursor, Windsurf, Codex, or any
+          other.
+        </div>
+
+        <div class="flow-tools">
+          <button class="expand-all" id="expandAll" type="button">
+            Expand all
+          </button>
+        </div>
+
+        <!-- 0 — Prerequisites + install -->
+        <details class="step step--you">
+          <summary>
+            <span class="step-dot"></span><span class="step-n">0</span>
+            <span class="step-title">Prerequisites &amp; install</span>
+            <span class="step-role">you</span>
+            <code class="step-cmd">brew / scoop install wk · wk version</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <p>
+              Before you start, you'll need <strong>two email addresses</strong>:
+              one for <strong>you</strong>, to set up Salesforce and Slack, and
+              one for your <strong>demo new hire</strong>, the person the
+              automation onboards. Then set up two accounts to test in:
+            </p>
+            <ul>
+              <li>
+                <strong>Slack:</strong> a workspace you can test in. Slack has a
+                <a target="_blank" rel="noopener noreferrer" href="https://slack.com/pricing">free plan</a>, and creating
+                a workspace is easy! Create it with your email. Once you have a
+                workspace, create a public channel called
+                <code>#team-welcome</code>, then invite your new hire's email to
+                the workspace and accept the invite from that inbox. Don't add
+                them to <code>#team-welcome</code>; that's the automation's job.
+              </li>
+              <li>
+                <strong>Salesforce:</strong> a free
+                <a target="_blank" rel="noopener noreferrer" href="https://developer.salesforce.com/free-trials"
+                  >Developer Edition</a
+                >
+                account, created with your email. Then add your new hire as a
+                user: in <strong>Setup &gt; Users &gt; Users</strong>, click
+                <strong>New User</strong> and fill in:
+                <details class="shots">
+                  <summary>
+                    <span class="s-chev">▸</span> Show me where to click (3
+                    screenshots)
+                  </summary>
+                  <div class="shots-grid">
+                    <figure>
+                      <img
+                        src="./assets/quickstart/salesforce-1-setup-menu.png"
+                        alt="Salesforce header with the gear icon open, showing the Setup Menu with Setup highlighted"
+                        loading="lazy"
+                      />
+                      <figcaption>
+                        1. Click the gear icon in the top right, then
+                        <strong>Setup</strong>.
+                      </figcaption>
+                    </figure>
+                    <figure>
+                      <img
+                        src="./assets/quickstart/salesforce-2-users-sidebar.png"
+                        alt="Salesforce Setup sidebar under Administration, with Users expanded and the Users item highlighted"
+                        loading="lazy"
+                      />
+                      <figcaption>
+                        2. In the sidebar, under <strong>Administration</strong>,
+                        expand <strong>Users</strong> and click
+                        <strong>Users</strong>.
+                      </figcaption>
+                    </figure>
+                    <figure>
+                      <img
+                        src="./assets/quickstart/salesforce-3-new-user.png"
+                        alt="Salesforce Users list with the New User button highlighted"
+                        loading="lazy"
+                      />
+                      <figcaption>3. Click <strong>New User</strong>.</figcaption>
+                    </figure>
+                  </div>
+                </details>
+                <ul>
+                  <li><strong>First Name:</strong> John</li>
+                  <li><strong>Last Name:</strong> Doe</li>
+                  <li>
+                    <strong>Email:</strong> your new hire's email address (the
+                    same email you invited to Slack)
+                  </li>
+                  <li><strong>Alias:</strong> jdoe</li>
+                  <li>
+                    <strong>Username:</strong> your new hire's email address
+                    (the same email you invited to Slack)
+                  </li>
+                  <li>
+                    <strong>Nickname:</strong> leave the value Salesforce fills
+                    in
+                  </li>
+                  <li><strong>Title:</strong> Support Specialist</li>
+                  <li><strong>Department:</strong> Customer Support</li>
+                  <li>
+                    <strong>Role:</strong> Customer Support, North America
+                  </li>
+                  <li><strong>User License:</strong> Salesforce</li>
+                  <li>
+                    <strong>Profile:</strong> Minimum Access - Salesforce
+                  </li>
+                </ul>
+                Then click <strong>Save</strong>. The Title and Department give
+                the welcome message something personalized to say. Salesforce
+                emails the new hire a link to set their password; open it from
+                their inbox and set one.
+              </li>
+            </ul>
+            <div class="note note--warn">
+              <span class="note-label">Possible snag: the run fails if the new hire uses your email</span>
+              <p>
+                You're already in <code>#team-welcome</code>, so Slack refuses
+                to invite you (<code>cant_invite_self</code>) and the run fails.
+                The new hire needs their own email, in both Salesforce and
+                Slack.
+              </p>
+            </div>
+            <p>Then install <code>wk</code>:</p>
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="comment"># macOS / Linux: Homebrew</span><br />
+                <span class="prompt">$ </span
+                ><span class="cmd">brew install</span>
+                <span class="string">workato-devs/tap/wk</span><br />
+                <span class="comment"># Windows: Scoop</span><br />
+                <span class="prompt">&gt; </span
+                ><span class="cmd">scoop bucket add</span> workato
+                <span class="string"
+                  >https://github.com/workato-devs/scoop-bucket</span
+                ><br />
+                <span class="prompt">&gt; </span
+                ><span class="cmd">scoop install</span>
+                <span class="string">workato/wk</span><br />
+                <br />
+                <span class="comment"># then, on either OS:</span><br />
+                <span class="prompt">$ </span><span class="cmd">wk version</span>
+                <span class="comment"
+                  ># needs 1.1.0 or later (brew upgrade wk / scoop update
+                  wk)</span
+                >
+              </div>
+            </div>
+            <div class="note note--tip">
+              <span class="note-label">No Workato workspace yet?</span>
+              <p>
+                Start free:
+                <a target="_blank" rel="noopener noreferrer"
+                  href="https://app.trial.workato.com/users/sign_up_trial?utm_term=sign_in"
+                  >sign up for a Workato trial</a
+                >
+                (a Developer Sandbox you're soon going to authenticate to).
+              </p>
+              <p>
+                Already have a workspace you share with your team? Use a fresh
+                trial for this anyway. The token you're going to create in the next
+                step can reach
+                every project in the workspace, and the quickstart creates real
+                recipes, endpoints, and API keys.
+              </p>
+            </div>
+            <div class="note note--warn">
+              <span class="note-label">Possible snag: AIRO stops working when its trial ends</span>
+              <p>
+                On a trial workspace, AIRO is a 30-day free trial. A banner on
+                your Projects page shows how many days you have left, so run
+                this quickstart while it's active.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <!-- 1 — API client + token -->
+        <details class="step step--you">
+          <summary>
+            <span class="step-dot"></span><span class="step-n">1</span>
+            <span class="step-title">Create an API client &amp; token</span>
+            <span class="step-role">you</span>
+            <code class="step-cmd">Workspace admin → API clients</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <p>
+              Your agent does all of its work through one API client token.
+              Using that token, your agent will:
+            </p>
+            <ul>
+              <li>Use AIRO to build the Workato recipe</li>
+              <li>
+                Use the <code>wk</code> CLI for everything AIRO can't do:
+                create the project, start the recipe, expose it as an
+                endpoint, and test it
+              </li>
+            </ul>
+            <p>
+              The client role you create here determines what that token can
+              reach, so we'll need to give it the following permissions. In
+              Workato:
+            </p>
+            <ul>
+              <li>
+                <strong
+                  >Workspace admin → API clients → Client roles → Add/Create
+                  Client role</strong
+                >
+                <ul>
+                  <li>
+                    In the top left corner, rename the role to
+                    <code>quickstart-role</code>.
+                  </li>
+                  <li>
+                    Give the role these permissions:
+                    <ul>
+                      <li>
+                        <strong>Admin</strong> → Workspace details, so
+                        <code>wk</code> can sign in to your workspace.
+                      </li>
+                      <li>
+                        <strong>Projects</strong> → Project Assets → Recipes,
+                        Projects &amp; Folders, Connections, and Jobs, so your
+                        agent can create
+                        the project, check your connections, start the recipe,
+                        and read its job logs if a run fails.
+                      </li>
+                      <li>
+                        <strong>Tools</strong> → AIRO MCP tools → AIRO MCP
+                        Server, so your agent can use AIRO to build the recipe.
+                      </li>
+                      <li>
+                        <strong>Tools</strong> → API platform → Collections
+                        &amp; endpoints, and Clients &amp; access profiles, so
+                        your agent can turn the recipe into a live endpoint and
+                        create the key it calls it with.
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    Click <strong>Save</strong>, then go back to
+                    <strong>Workspace admin → API clients</strong>.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong
+                  >Workspace admin → API clients → Create API client</strong
+                >
+                <ul>
+                  <li><strong>Name:</strong> <code>quickstart-client</code></li>
+                  <li>
+                    <strong>Client role:</strong> <code>quickstart-role</code>,
+                    the role you just created
+                  </li>
+                  <li>
+                    <strong>Project access:</strong> All projects for now. Your
+                    agent will create a new project in step 4.
+                  </li>
+                  <li><strong>Allowed IPs:</strong> skip</li>
+                  <li>Click <strong>Create client</strong>.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Copy the token</strong> (it starts with
+                <code>wrka</code>). It's shown only once.
+                <a target="_blank" rel="noopener noreferrer"
+                  href="https://docs.workato.com/en/workato-api/api-clients.html"
+                  >Workato docs →</a
+                >
+                In a moment, you'll drop the entire token (including the
+                <code>wrka</code> prefix) into the terminal to connect.
+              </li>
+            </ul>
+            <div class="note note--warn">
+              <span class="note-label">Possible snag: a leaked token exposes your whole workspace</span>
+              <p>
+                With <strong>AIRO MCP Server</strong> on the role, the token
+                acts as the workspace owner and reaches every project in the
+                environment, whatever the role's other settings. Never paste
+                the token into chat or commit it.
+                <a target="_blank" rel="noopener noreferrer" href="https://docs.workato.com/en/airo/mcp.html"
+                  >Workato docs →</a
+                >
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <!-- 2 — Auth -->
+        <details class="step step--you">
+          <summary>
+            <span class="step-dot"></span><span class="step-n">2</span>
+            <span class="step-title">Authenticate <code>wk</code></span>
+            <span class="step-role">you</span>
+            <code class="step-cmd">wk auth login --region trial</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <p>
+              This step connects the <code>wk</code> CLI on your computer to
+              your Workato account, using the token from step 1.
+            </p>
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="prompt">$ </span
+                ><span class="cmd">wk auth login</span>
+                <span class="flag">--region</span>
+                <span class="string">trial</span><br />
+                <span class="comment"># then, at the prompts:</span><br />
+                <span class="comment"
+                  ># API token: paste your wrk… token (the token is hidden when
+                  you paste it in)</span
+                ><br />
+                <span class="comment"
+                  ># Environment: name it yourself (e.g. dev)</span
+                ><br />
+                <span class="comment"
+                  ># Profile name [trial-&lt;workspace&gt;-&lt;env&gt;]: Enter to
+                  accept, or type your own</span
+                ><br />
+                <br />
+                <span class="prompt">$ </span
+                ><span class="cmd">wk auth status</span>
+                <span class="comment"># verify connectivity</span>
+              </div>
+            </div>
+            <p>
+              The <strong>region</strong> is the Workato data center your
+              workspace lives in: <code>trial</code> for the free Developer
+              Sandbox, or <code>us</code>, <code>eu</code>, <code>jp</code>,
+              <code>au</code>, <code>sg</code>, <code>il</code>,
+              <code>cn</code> on a paid workspace. The
+              <strong>profile name</strong> is the label <code>wk</code> saves
+              these credentials under. The suggested default is fine.
+            </p>
+            <div class="note note--warn">
+              <span class="note-label"
+                >Possible snag: login fails with 401 <code>missing_privilege</code></span
+              >
+              <p>
+                Login reads your workspace details, so the client role needs
+                <strong>Admin → Workspace details</strong>. Add it in step 1,
+                then run <code>wk auth login</code> again.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <!-- 3 — Connect agent to AIRO -->
+        <details class="step step--you">
+          <summary>
+            <span class="step-dot"></span><span class="step-n">3</span>
+            <span class="step-title">Connect your agent to AIRO</span>
+            <span class="step-role">you</span>
+            <code class="step-cmd">claude mcp add … /airo_mcp</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <p>
+              Connect AIRO, an MCP server with a set of Workato-specific tools
+              for building just about anything in Workato. Your agent uses
+              AIRO's tools to build
+              your Salesforce&nbsp;+&nbsp;Slack automation, and the
+              <code>wk</code> CLI for things AIRO can't do, like creating a
+              project.
+            </p>
+            <p>
+              Since AIRO is an MCP server, you add it to your agent like any
+              other. First, save your token (the same <code>wrka</code> token
+              you used in step 2) in an environment variable in your terminal:
+            </p>
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="prompt">$ </span><span class="cmd">export</span>
+                <span class="string">WORKATO_API_TOKEN="&lt;your-token&gt;"</span>
+              </div>
+            </div>
+            <p>Then add AIRO to Claude Code:</p>
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="prompt">$ </span
+                ><span class="cmd">claude mcp add</span>
+                <span class="flag">--transport</span> http
+                <span class="string">workato-airo-mcp-server</span>
+                <span class="string">https://app.trial.workato.com/airo_mcp</span>
+                \<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">--header</span>
+                <span class="string"
+                  >'Authorization: Bearer ${WORKATO_API_TOKEN}'</span
+                ><br />
+                <span class="comment"
+                  ># single quotes on purpose: Claude Code stores the reference
+                  and reads the token when it connects</span
+                >
+              </div>
+            </div>
+            <p>
+              Using another agent? Add an MCP server in its config with the same
+              URL and an <code>Authorization: Bearer &lt;your-token&gt;</code>
+              header.
+              <a target="_blank" rel="noopener noreferrer" href="https://docs.workato.com/en/airo/mcp/connect.html"
+                >Workato's setup guides</a
+              >
+              cover Cursor, Codex CLI, Claude Desktop, and more. On a paid
+              workspace, swap in your data center's URL (for example
+              <code>https://app.eu.workato.com/airo_mcp</code>).
+            </p>
+            <div class="note note--tip">
+              <span class="note-label">Check the connection</span>
+              <p>
+                Ask your agent: <em>"List my Workato projects."</em> Since this
+                is a brand new trial, it won't find any. We expect that.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <!-- 4 — Create project (agent) -->
+        <details class="step step--you">
+          <summary>
+            <span class="step-dot"></span><span class="step-n">4</span>
+            <span class="step-title">Have your agent create a project</span>
+            <span class="step-role">you → agent</span>
+            <code class="step-cmd">wk folders create</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="cmd"
+                  >Use wk to create a new Workato project called quickstart,
+                  then</span
+                ><br />
+                <span class="cmd">tell me its folder ID.</span>
+              </div>
+            </div>
+            <p>
+              AIRO builds recipes inside of whatever project you point it at,
+              but it can't <em>create</em> a project. Instead, your agent uses
+              the <code>wk</code> CLI to do that. Once that project exists, your
+              agent
+              can use AIRO to build inside of it.
+            </p>
+            <p>
+              Go to Workato and check that there's a new project called
+              <code>quickstart</code> in your workspace. This is your first
+              proof that <code>wk</code> works and is pointed at the right
+              workspace.
+            </p>
+            <p>
+              You can check which workspace <code>wk</code> is connected to at
+              any time by running <code>wk auth status</code>. It shows the
+              active profile on your machine and the workspace it points to.
+            </p>
+          </div>
+        </details>
+
+        <!-- 5 — Create connections -->
+        <details class="step step--you">
+          <summary>
+            <span class="step-dot"></span><span class="step-n">5</span>
+            <span class="step-title">Create your connections</span>
+            <span class="step-role">you</span>
+            <code class="step-cmd">your project → Create → Connection</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <p>
+              In Workato, open the project your agent just created, then
+              click <strong>Create → Connection</strong> for each app:
+            </p>
+            <ul>
+              <li>
+                <strong>Salesforce:</strong> click <strong>Connect</strong>,
+                then log in with your Developer Edition username and password.
+              </li>
+              <li>
+                <strong>Slack:</strong> click <strong>Connect</strong>, then
+                <strong>Allow</strong> to give Workato access to your Slack
+                workspace.
+              </li>
+            </ul>
+            <p>
+              Sign in with <strong>your</strong> accounts from step 0, not the
+              new hire's, and check that each connection's
+              <strong>Location</strong> is your quickstart project.
+              Once both are signed in, you're ready to prompt.
+            </p>
+          </div>
+        </details>
+
+        <!-- 6 — Prompt -->
+        <details class="step step--you">
+          <summary>
+            <span class="step-dot"></span><span class="step-n">6</span>
+            <span class="step-title">Prompt your agent</span>
+            <span class="step-role">you → agent</span>
+            <code class="step-cmd">“Build a Workato automation that…”</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="cmd"
+                  >Build a Workato automation that takes a new hire's email,
+                  looks up</span
+                ><br />
+                <span class="cmd"
+                  >their User record in Salesforce, finds their title and
+                  department, adds them to the #team-welcome Slack</span
+                ><br />
+                <span class="cmd"
+                  >channel, and posts a welcome message introducing them to the
+                  team.</span
+                ><br />
+                <span class="cmd"
+                  >Expose it through an API-endpoint trigger named
+                  onboard_new_hire, then</span
+                ><br />
+                <span class="cmd"
+                  >deploy it and call the live endpoint to confirm it works end
+                  to end.</span
+                >
+              </div>
+            </div>
+            <p>
+              Your agent calls AIRO's tools to build
+              <code>onboard_new_hire</code> directly in your workspace, in the
+              project:
+            </p>
+            <ul>
+              <li>
+                <strong>Salesforce:</strong> find the new hire's
+                <code>User</code> record by email, with their title and
+                department.
+              </li>
+              <li>
+                <strong>Slack:</strong> add them to
+                <code>#team-welcome</code> and post the welcome message.
+              </li>
+              <li>
+                <strong>API-endpoint trigger</strong>, so the recipe can be
+                called over HTTP in step 7.
+              </li>
+            </ul>
+            <p>
+              AIRO builds and validates the recipe. It doesn't start, expose,
+              or test it. Your agent does that next with <code>wk</code>. And
+              since the recipe already lives in your workspace, there's
+              nothing to push.
+            </p>
+            <div class="note note--tip">
+              <span class="note-label">Your agent may check in with you</span>
+              <p>
+                AIRO doesn't ask questions. Since you have one Salesforce and
+                one Slack connection, it picks them automatically. Your agent
+                may still check in, for example to ask which email to test
+                with. Give it your demo new hire's email from step 0.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <!-- 7 — Start + expose + self-test -->
+        <details class="step step--you">
+          <summary>
+            <span class="step-dot"></span><span class="step-n">7</span>
+            <span class="step-title">Your agent starts, exposes &amp; tests the recipe</span>
+            <span class="step-role">agent, alone</span>
+            <code class="step-cmd">wk recipes start · wk api … · curl</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <p>
+              You don't need to run anything here. Once AIRO finishes, your
+              agent does this on its own, using the <code>wk</code> CLI.
+              Here's what it runs, so you can follow along in your terminal.
+            </p>
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="prompt">$ </span
+                ><span class="cmd">wk recipes start</span>
+                <span class="string">&lt;recipe-id&gt;</span>
+                <span class="comment"
+                  ># start the recipe (id from AIRO's build summary, or wk recipes list)</span
+                >
+              </div>
+            </div>
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="comment"># 1. Create a collection: a container for endpoints, with its own base URL. Prints &lt;collection-id&gt;</span><br />
+                <span class="prompt">$ </span
+                ><span class="cmd">wk api collections create</span>
+                <span class="flag">--name</span>
+                <span class="string">"Onboarding API"</span>
+                <span class="flag">--json</span><br />
+                <span class="comment"># 2. Create an endpoint: POST /onboard in that collection, wired to your recipe. Prints &lt;endpoint-id&gt;</span><br />
+                <span class="prompt">$ </span
+                ><span class="cmd">wk api endpoints create</span>
+                <span class="string">endpoint.json</span>
+                <span class="flag">--collection</span>
+                <span class="string">&lt;collection-id&gt;</span><br />
+                <span class="comment"># 3. Turn the endpoint on (new endpoints start inactive)</span><br />
+                <span class="prompt">$ </span
+                ><span class="cmd">wk api endpoints enable</span>
+                <span class="string">&lt;endpoint-id&gt;</span><br />
+                <span class="comment"># 4. Create a client: the caller allowed to use that collection. Prints &lt;client-id&gt;</span><br />
+                <span class="prompt">$ </span
+                ><span class="cmd">wk api clients create</span>
+                <span class="flag">--name</span>
+                <span class="string">"Onboarding"</span>
+                <span class="flag">--collections</span>
+                <span class="string">&lt;collection-id&gt;</span><br />
+                <span class="comment"># 5. Create a key: the client's secret for calling the endpoint. Shown once; the agent saves it privately, never in chat</span><br />
+                <span class="prompt">$ </span
+                ><span class="cmd">wk api clients keys create</span>
+                <span class="string">&lt;client-id&gt;</span>
+                <span class="flag">--name</span>
+                <span class="string">selftest</span>
+                <span class="flag">--json</span>
+              </div>
+            </div>
+            <div class="note note--warn">
+              <span class="note-label"
+                >Possible snag: <code>wk api clients create</code> returns 401
+                <code>missing_privilege</code></span
+              >
+              <p>
+                The client role needs <strong>Tools → API platform →
+                Clients &amp; access profiles</strong>. Add it in step 1 and
+                let your agent retry.
+              </p>
+            </div>
+            <p>
+              Then the agent calls the live endpoint and reads the result:
+            </p>
+            <div class="code-wrap">
+              <div class="code-block">
+                <span class="prompt">$ </span><span class="cmd">curl</span>
+                <span class="flag">-X</span> POST
+                <span class="string"
+                  >https://apim.trial.workato.com/&lt;handle&gt;/&lt;collection&gt;/onboard</span
+                >
+                \<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">-H</span>
+                <span class="string">"API-TOKEN: &lt;key&gt;"</span>
+                <span class="flag">-H</span>
+                <span class="string">"Content-Type: application/json"</span>
+                \<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">-d</span>
+                <span class="string">'{"email":"newhire@example.com"}'</span
+                ><br />
+                <span class="comment"
+                  ># → the recipe's JSON response, confirming the new hire was
+                  added and welcomed</span
+                >
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- your move — Confirm in Slack -->
+        <details class="step step--move">
+          <summary>
+            <span class="step-n">◉</span>
+            <span class="step-title">Confirm it in Slack</span>
+            <span class="step-role">your move</span>
+            <code class="step-cmd">open #team-welcome</code>
+            <span class="step-chev">▸</span>
+          </summary>
+          <div class="step-body">
+            <p>
+              A successful response is the machine's word for it. Now see it
+              for yourself. Open Slack and go to <code>#team-welcome</code>:
+              your demo new hire should be a member, with a welcome message
+              introducing them to the team. That's the
+              Salesforce&nbsp;+&nbsp;Slack orchestration you built, running on
+              one real call.
+            </p>
+            <div class="note note--warn">
+              <span class="note-label"
+                >Possible snag: the welcome message shows <code>&lt;@U…&gt;</code>
+                instead of the new hire's name</span
+              >
+              <p>
+                Tell your agent:
+                <em
+                  >"The Slack message shows the raw user ID instead of their
+                  name. Use the new hire's name from Salesforce in the welcome
+                  message."</em
+                >
+                Then call the endpoint again with a fresh new hire, or remove
+                the current one from <code>#team-welcome</code> first.
+              </p>
+            </div>
+            <div class="win">
+              <span class="win-label">What success looks like</span>
+              <p>
+                Your agent might take a different path each run, but a successful
+                one ends the same way: it calls
+                <strong>onboard_new_hire</strong> over HTTP, gets a successful
+                response back, and the demo new hire appears in
+                <code>#team-welcome</code>. That's a real governed call against the
+                deployed endpoint. See it, and the Salesforce&nbsp;+&nbsp;Slack
+                orchestration you built is working.
+              </p>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div class="teal-rule"></div>
+
+    <!-- ────────── What to build next ────────── -->
+    <div class="container">
+      <section class="next">
+        <h2>What to build next</h2>
+
+      </section>
+    </div>
+
+    <div class="teal-rule"></div>
+
+    <!-- ────────── Footer ────────── -->
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <span
+            >© 2026 Workato, Inc. ·
+            <a target="_blank" rel="noopener noreferrer" href="./index.html">Workato Labs</a></span
+          >
+          <span class="footer-note"
+            >Experimental: community feedback welcome, no SLA.</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Expand / collapse all steps
+      (function () {
+        var btn = document.getElementById("expandAll");
+        if (!btn) return;
+        var steps = Array.prototype.slice.call(
+          document.querySelectorAll("details.step"),
+        );
+        function sync() {
+          var anyClosed = steps.some(function (s) {
+            return !s.open;
+          });
+          btn.textContent = anyClosed ? "Expand all" : "Collapse all";
+        }
+        btn.addEventListener("click", function () {
+          var anyClosed = steps.some(function (s) {
+            return !s.open;
+          });
+          steps.forEach(function (s) {
+            s.open = anyClosed;
+          });
+          sync();
+        });
+        steps.forEach(function (s) {
+          s.addEventListener("toggle", sync);
+        });
+        sync();
+      })();
+
+      // Copy-to-clipboard on every code block (mirrors index.html behavior)
+      (function () {
+        var COPY_SVG =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+
+        function extract(block) {
+          var lines = [""];
+          block.childNodes.forEach(function (node) {
+            if (node.nodeName === "BR") {
+              lines.push("");
+              return;
+            }
+            if (
+              node.nodeType === 1 &&
+              node.classList &&
+              node.classList.contains("prompt")
+            )
+              return;
+            lines[lines.length - 1] += node.textContent;
+          });
+          lines = lines.map(function (l) {
+            return l.replace(/\s+$/, "");
+          });
+          var out = [];
+          lines.forEach(function (l) {
+            if (
+              l.trim() === "" &&
+              (out.length === 0 || out[out.length - 1] === "")
+            )
+              return;
+            out.push(l);
+          });
+          while (out.length && out[out.length - 1] === "") out.pop();
+          return out.join("\n");
+        }
+
+        document.querySelectorAll(".code-block").forEach(function (block) {
+          var wrap = block.closest(".code-wrap") || block.parentNode;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "copy-btn";
+          btn.setAttribute("aria-label", "Copy to clipboard");
+          btn.innerHTML = COPY_SVG + "<span>Copy</span>";
+          wrap.appendChild(btn);
+
+          btn.addEventListener("click", function () {
+            var text = extract(block);
+            var done = function () {
+              btn.classList.add("copied");
+              btn.querySelector("span").textContent = "Copied";
+              setTimeout(function () {
+                btn.classList.remove("copied");
+                btn.querySelector("span").textContent = "Copy";
+              }, 1600);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard
+                .writeText(text)
+                .then(done)
+                .catch(function () {
+                  fallback(text, done);
+                });
+            } else {
+              fallback(text, done);
+            }
+          });
+        });
+
+        function fallback(text, done) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            done();
+          } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      })();
+    </script>
+  </body>
+</html>
