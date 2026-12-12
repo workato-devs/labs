@@ -207,9 +207,10 @@
 
       .flow-tools {
         display: flex;
-        justify-content: space-between;
+        justify-content: flex-end;
         align-items: center;
         gap: 16px;
+        margin-top: 16px;
         margin-bottom: 14px;
         flex-wrap: wrap;
       }
@@ -903,11 +904,17 @@
           Salesforce&nbsp;+&nbsp;Slack orchestration into one agent-callable
           tool is what only Workato makes possible.
         </p>
-        <div class="portability">
-          These examples use one agent for concreteness, but the toolkit is
-          <strong>open by design</strong>: no vendor-specific commands, nothing
-          tied to one agent. Use it with Claude, Cursor, Windsurf, Codex, or any
-          other.
+        <div class="note note--tip">
+          <span class="note-label">What you're building</span>
+          <p>
+            An onboarding automation. Given a new hire's email, it finds
+            their <code>User</code> record in Salesforce, including their
+            title and department, adds them to the
+            <code>#team-welcome</code> Slack channel, and posts a message
+            welcoming them to the team. It's exposed as a live API endpoint
+            called <code>onboard_new_hire</code>, which your agent calls at
+            the end to prove the whole thing works.
+          </p>
         </div>
       </header>
     </div>
@@ -915,18 +922,20 @@
     <!-- ────────── The flow ────────── -->
     <div class="container">
       <section class="flow">
+        <div class="phase">Step by step</div>
+
+        <div class="portability">
+          These examples use one agent for concreteness, but the toolkit is
+          <strong>open by design</strong>: no vendor-specific commands, nothing
+          tied to one agent. Use it with Claude, Cursor, Windsurf, Codex, or any
+          other.
+        </div>
+
         <div class="flow-tools">
-          <div class="flow-legend">
-            <span><i class="lg-you"></i> you</span>
-            <span><i class="lg-agent"></i> your agent</span>
-            <span><i class="lg-move"></i> your move</span>
-          </div>
           <button class="expand-all" id="expandAll" type="button">
             Expand all
           </button>
         </div>
-
-        <div class="phase">You set up</div>
 
         <!-- 0 — Prerequisites + install -->
         <details class="step step--you">
@@ -938,18 +947,6 @@
             <span class="step-chev">▸</span>
           </summary>
           <div class="step-body">
-            <div class="note note--tip">
-              <span class="note-label">What you're building</span>
-              <p>
-                An onboarding automation. Given a new hire's email, it finds
-                their <code>User</code> record in Salesforce, including their
-                title and department, adds them to the
-                <code>#team-welcome</code> Slack channel, and posts a message
-                welcoming them to the team. It's exposed as a live API endpoint
-                called <code>onboard_new_hire</code>, which your agent calls at
-                the end to prove the whole thing works.
-              </p>
-            </div>
             <p>
               Before you start, you'll need <strong>two email addresses</strong>:
               one for <strong>you</strong>, to set up Salesforce and Slack, and

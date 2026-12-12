@@ -73,7 +73,7 @@ the new hire fails: Slack returns `cant_invite_self` and the endpoint answers HT
 
 ## Step 0 — Prerequisites + install
 
-**What you're building** (shown at the top of the step): the onboarding automation above, exposed as
+**What you're building** (shown above step 0, always visible): the onboarding automation above, exposed as
 `onboard_new_hire`, which your agent calls at the end.
 
 **Two email addresses:** one for you, one for the demo new hire.
